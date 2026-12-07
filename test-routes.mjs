@@ -6,7 +6,9 @@ await import('./dialogue-rewrite.js');
 await import('./choice-depth.js');
 await import('./school-system.js');
 await import('./graduation-story.js');
+await import('./life-expansion.js');
 await import('./scene-art.js');
+await import('./scene-art-extra.js');
 const html = readFileSync(new URL('./index.html', import.meta.url),'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const cut = script.indexOf('$("newGame").onclick');
@@ -28,7 +30,7 @@ let seed=0xA73BD9;
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 function play(strategy){
   let key='prologue';const state={scores:{...base},flags:[],school:school.create(),relationship:'undecided'};
-  for(let depth=0;depth<95;depth++){
+  for(let depth=0;depth<150;depth++){
     const node=story[key];if(!node)throw new Error('missing '+key);visited.add(key);school.enter(state,node,key);
     state.flags=[...new Set([...state.flags,...(node.learns||[])])];
     if(node.ending){if(node.day!==340||state.school.exams.length!==4||state.school.sports.length!==1)throw new Error('graduation without school events');setState(state);const result=endingKey();counts[result]=(counts[result]||0)+1;return result;}

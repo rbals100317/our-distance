@@ -11,8 +11,8 @@ Open `index.html` in a browser. No server or dependencies are required. For GitH
 - Esc: open menu or close a dialog
 - Progress, settings, save slots, and discovered endings are stored locally in the player's browser.
 
-Prototype v0.6: a complete 340-day school year, 12 chapters, 86 scenes, 286 choices, 16 DM scenes, four exams, a sports festival, school grades, career choices, relationship-dependent events, and six graduation endings. The central theme is genuine interest in others.
+Prototype v0.7: a complete 340-day school year, 12 chapters, 124 scenes, 400 choices, 22 DM scenes, 20 illustrated backgrounds, 19 collectible memories, a visual-novel status panel, automatic dialogue, four exams, school grades, relationship-dependent events, and six graduation endings. The central theme is genuine interest in others.
 
-Story structure lives in `story-data.js` and `story-extra.js`; original rewritten dialogue lives in `dialogue-rewrite.js`; additional branching and memory events live in `choice-depth.js`; the extended school year lives in `graduation-story.js`, and `school-system.js` simulates study, exams and sports records. Illustrated scenes live in `scene-art.js`. The DM button opens previously exchanged in-game messages. The School button shows fictional grades and personal goals. Run `node test-routes.mjs` and `node test-dm.mjs` to verify graduation paths, academic results, save compatibility, and memory choices.
+Story structure lives in `story-data.js` and `story-extra.js`; dialogue in `dialogue-rewrite.js`; memory choices in `choice-depth.js`; the full school year in `graduation-story.js` and `life-expansion.js`. School simulation lives in `school-system.js`. Illustrated scenes live in `scene-art.js` and `scene-art-extra.js`. The Status button shows progress, school records, and the memory album. The DM button opens previous in-game messages. AUTO advances dialogue and pauses at choices and menus. Run `node test-routes.mjs` and `node test-dm.mjs` to verify story branches, academic records, saves, and the status/album interface.
 
 See `STORYLINE.md` for the complete spoiler-inclusive scene and trigger reference.
