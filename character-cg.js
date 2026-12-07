@@ -27,7 +27,7 @@
       if(/저녁|방 안|밤/.test(node.loc)||home.has(id)&&!/낮|오후/.test(node.loc))return "PJ_A";
       return season(node.day)+(node.day%2?"_A":"_B");
     }
-    if(node.theme==="racing")return id==="race"||id==="raceB"?"PJ_A":season(node.day)+(node.day%2?"_B":"_A");
+    if(node.theme==="watch"||node.theme==="racing")return /저녁|밤/.test(node.loc)||id==="raceReplay"?"PJ_A":season(node.day)+(node.day%2?"_B":"_A");
     if(node.theme==="bedroom"||node.theme==="night")return "PJ_B";
     if(schoolThemes.has(node.theme)||["walk","cafe","rain","rainB","quiet","timeApart","endOfExams"].includes(id))return uniform(node.day);
     return season(node.day)+(node.day%2?"_A":"_B");
@@ -49,7 +49,7 @@
   const backgrounds=["school_classroom-day","school_classroom-sunset","school_corridor-day","school_courtyard-day","school_courtyard-sunset","school_gate-day","school_gym-day","school_library-day","school_rooftop-day","school_rooftop-sunset","school_sportsfield-day","residential_street-day","residential_street-night","cafe-day","park_spring-day","park_autumn-day","park_winter-day","home_living-evening","study_room-evening"];
   function timeFor(id,node){
     const loc=node.loc||"";
-    if(id==="race"||id==="raceB"||night.has(id)||/늦은 밤|전날 밤|밤|취침/.test(loc))return "night";
+    if(night.has(id)||/늦은 밤|전날 밤|밤|취침/.test(loc))return "night";
     if(/저녁|해 질|노을|석양|방과 후/.test(loc)||["gradEnd","afterCafe"].includes(id))return "evening";
     if(/아침|등굣길/.test(loc))return "morning";
     return "day";
@@ -60,6 +60,7 @@
     if(id==="gradEnd")return "school_courtyard-sunset";
     if(id==="graduationPhoto")return "school_courtyard-day";
     if(id==="lastStudy"||id==="examRest"||id==="ownWeekend"||id==="vacation")return "study_room-evening";
+    if(theme==="watch")return id==="friendWeekend"?"home_living-evening":"study_room-evening";
     if(node.dm||theme==="dm"||theme==="night"||theme==="bedroom")return id==="prologue"||id==="careerDM"||id==="postExamMessage"?"study_room-evening":"home_living-evening";
     if(theme==="classroom"||theme==="clubroom")return eve?"school_classroom-sunset":"school_classroom-day";
     if(theme==="hallway")return "school_corridor-day";
@@ -78,7 +79,7 @@
   // The body is always independent of the scene. In voice chat, use a remote portrait.
   function modeFor(id,node){
     if(node.dm)return "dm";
-    if(node.theme==="racing")return "remote";
+    if(node.theme==="watch"||node.theme==="racing")return "remote";
     if(id==="lastStudy")return "remote";
     return "full";
   }

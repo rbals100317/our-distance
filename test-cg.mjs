@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,statSync,readFileSync} from 'node:fs';
 globalThis.window={};
-for(const f of ['scene-art.js','scene-art-extra.js','story-data.js','story-extra.js','dialogue-rewrite.js','choice-depth.js','school-system.js','graduation-story.js','life-expansion.js','dialogue-polish.js','character-cg.js'])await import('./'+f);
+for(const f of ['scene-art.js','scene-art-extra.js','story-data.js','story-extra.js','dialogue-rewrite.js','choice-depth.js','school-system.js','graduation-story.js','life-expansion.js','dialogue-polish.js','hobby-rewrite.js','character-cg.js'])await import('./'+f);
 const api=window.VN_CG,story=window.VN_STORY;
 const manifest=JSON.parse(readFileSync(new URL('./assets/layered/manifest.json',import.meta.url),'utf8'));
 const seenOutfits=new Set(),seenMoods=new Set(),seenBackgrounds=new Set();
@@ -25,7 +25,7 @@ for(const [id,node] of Object.entries(story)){
     const cg=api.pick(id,node,node,i);
     if(cg){assert.ok(api.outfits[cg.outfit]&&api.expressions[cg.row]===cg.mood);
       assert.ok(assets.includes(cg.body));assert.ok(assets.includes(cg.face));
-      assert.ok(['full','remote','dm'].includes(cg.mode));if(node.dm)assert.equal(cg.mode,'dm');else if(node.theme==='racing')assert.equal(cg.mode,'remote');
+      assert.ok(['full','remote','dm'].includes(cg.mode));if(node.dm)assert.equal(cg.mode,'dm');else if(node.theme==='watch')assert.equal(cg.mode,'remote');
       const el={style:{},dataset:{}};api.style(el,cg);assert.equal(el.style.backgroundImage,api.layers(cg));assert.equal(el.style.backgroundPosition,api.layerPosition);assert.equal(el.style.backgroundSize,api.layerSize);
       assert.equal(el.dataset.outfit,cg.outfit);assert.equal(el.dataset.mood,cg.mood);}
   }
@@ -34,7 +34,9 @@ assert.equal(api.count,98);assert.equal(seenOutfits.size,14);assert.equal(seenMo
 assert.equal(api.backgroundFor('school',story.school),'school_classroom-day');
 assert.equal(api.backgroundFor('library',story.library),'school_classroom-sunset');
 assert.equal(api.backgroundFor('firstTermAfternoon',story.firstTermAfternoon),'school_rooftop-sunset');
-assert.equal(api.backgroundFor('race',story.race),null);
+assert.equal(api.backgroundFor('race',story.race),'study_room-evening');
+assert.equal(api.backgroundFor('raceReplay',story.raceReplay),'study_room-evening');
+assert.equal(api.backgroundFor('friendWeekend',story.friendWeekend),'home_living-evening');
 assert.equal(api.backgroundFor('sportsDay',story.sportsDay),'school_sportsfield-day');
 assert.equal(api.backgroundFor('graduationPhoto',story.graduationPhoto),'school_courtyard-day');
 assert.equal(api.backgroundFor('gradEnd',story.gradEnd),'school_courtyard-sunset');

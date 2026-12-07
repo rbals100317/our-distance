@@ -14,6 +14,17 @@ for(const [id,node] of Object.entries(window.VN_STORY)){
   if(stable!==JSON.stringify(beforePolish[id]))throw Error('save or route compatibility broken: '+id);
   for(const line of [...node.lines,...(node.choices||[]).flatMap(c=>c.replies)])if(!['p','y','n'].includes(line[0])||!line[1]?.trim())throw Error('invalid dialogue in '+id);
 }
+await import('./hobby-rewrite.js');
+for(const [id,node] of Object.entries(window.VN_STORY)){
+  const old=beforePolish[id];
+  const stable=JSON.stringify({lines:node.lines.length,choices:(node.choices||[]).slice(0,old.choices.length).map(c=>({next:c.next,flag:c.flag,requires:c.requires,requiresStatus:c.requiresStatus,delta:c.delta,school:c.school,status:c.status,nextWhen:c.nextWhen,replies:c.replies.length}))});
+  if(stable!==JSON.stringify(old))throw Error('hobby revision changed an existing route: '+id);
+  if(node.theme==='racing')throw Error('simulation scene remains: '+id);
+}
+const music=window.VN_STORY.musicChat.lines.map(l=>l[1]).join(' ');
+for(const name of ['유우리','요네즈 켄시','back number','수평선','히어로가 없는 거리','LOSER','BOW AND ARROW','베텔기우스'])if(!music.includes(name))throw Error('missing favorite: '+name);
+const f1=window.VN_STORY.carPhoto.lines.map(l=>l[1]).join(' ');
+for(const item of ['F1','스파 프랑코샹','포르쉐 911 GT3','T1','케리아'])if(!f1.includes(item))throw Error('missing preference: '+item);
 await import('./scene-art.js');
 await import('./scene-art-extra.js');
 const html = readFileSync(new URL('./index.html', import.meta.url),'utf8');

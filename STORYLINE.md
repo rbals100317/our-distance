@@ -1,4 +1,4 @@
-# 우리 사이의 거리 — 스토리라인 및 트리거 (DEMO 0.10)
+# 우리 사이의 거리 — 스토리라인 및 트리거 (DEMO 0.14)
 
 **메인 메시지: 남에게 진심으로 관심을 갖자.**
 
@@ -8,7 +8,7 @@
 
 | 기간 | 주요 사건 | 중요한 변화 |
 |---|---|---|
-| DAY 1–32 | 첫 DM, 레이싱, 학교, 첫 중간고사 | 학업과 관계의 균형 |
+| DAY 1–32 | 첫 DM, T1 경기 관람, F1·J-POP, 학교, 첫 중간고사 | 학업과 관계의 균형 |
 | DAY 33–75 | 우산, 주말, 행사, 갈등, 기말고사 | 기억과 서로의 사정 이해 |
 | DAY 76–100 | 마지막 1학기, 관계 확인 | 고백은 결말이 아닌 중간 분기 |
 | DAY 105–151 | 방학, 새 학기, 체육대회 | 연인·친구·유보·거리 관계별 생활 |
@@ -30,18 +30,22 @@
 ## 관계 변경 분기
 
 - DAY 100: 고백/관계 고민/친구/거리 선택. 이전의 관계 변화에 따라 서로 마음을 확인할 수 있으며, 연인이 되더라도 이야기는 계속됩니다.
-- DAY 220: 관계에 따라 데이트, 친구끼리 레이싱, 편안한 산책, 또는 나의 주말 등 서로 다른 장면을 선택합니다.
+- DAY 220: 관계에 따라 데이트, 친구끼리 e스포츠 관람과 음악 공유, 편안한 산책, 또는 나의 주말 등 서로 다른 장면을 선택합니다.
 - DAY 232–233: 서로의 관계와 미래를 다시 확인합니다. 연애, 친구, 유보, 거리를 두는 흐름 사이에서 변화할 수 있습니다.
 - DAY 340: 졸업식의 선택과 그때의 관계가 결말을 결정합니다.
 
 ## 취향 기억 시스템
+
+윤서의 주요 취미는 F1 그랑프리 관람, LoL e스포츠 관람(T1, 최애 선수 케리아), J-POP 감상(유우리, 요네즈 켄시, back number)입니다. 최애곡은 수평선, 히어로가 없는 거리, LOSER, BOW AND ARROW, 베텔기우스입니다. 자동차 취향은 기존의 포르쉐 911 GT3와 F1 스파 프랑코샹을 유지하며, 직접 레이싱 시뮬레이션을 하는 장면은 경기 관람으로 변경되었습니다.
 
 | 취향 | 배우는 날 | 기억하는 날 | 보상 |
 |---|---|---|---|
 | 포르쉐 911 GT3 | 5일 | 89일 | 호감 +3 |
 | 스파 프랑코샹 | 5일 | 45일 | 호감 +2 |
 | 복숭아 아이스티 | 17일 | 35일 | 호감 +2 |
-| 노래 마지막 부분 | 22일 | 96일 | 호감 +2 |
+| 수평선의 마지막 부분 | 22일 | 96일 | 호감 +2 |
+| T1 케리아의 플레이 스타일 | 1일 또는 5일 | 239일 | 호감 +2, 신뢰 +1 |
+| 유우리·요네즈 켄시·back number와 최애곡 5곡 | 22일 | 239일 | 호감 +2, 친밀 +1 |
 
 기억해둔 취향을 다시 자연스럽게 언급할 수 있습니다. 자신의 시간과 상대의 선택을 존중하는 것도 중요합니다.
 
@@ -71,7 +75,7 @@
 
 ## 전체 장면 순서
 
-총 124개 장면, 400개 선택지.
+총 124개 장면, 402개 선택지.
 
 
 ### 프롤로그 · 평범했던 어느 날
@@ -84,11 +88,11 @@
 
 | Day | 장면 | 장소 | 후속 장면 |
 |---:|---|---|---|
-| 1 | `race` | 온라인 레이싱 | `raceB` / `morningRoutine` |
-| 1 | `raceB` | 온라인 레이싱 · 추억 | `morningRoutine` |
+| 1 | `race` | 저녁, T1 경기 관람 · 음성 채팅 | `raceB` / `morningRoutine` |
+| 1 | `raceB` | 저녁, e스포츠 두 번째 세트 · 음성 채팅 · 추억 | `morningRoutine` |
 | 2 | `nextday` | 아침, 학교 복도 | `morningRoutine` |
 | 3 | `morningRoutine` | 등굣길, 학교 정문 | `carPhoto` |
-| 5 | `carPhoto` | 저녁, 방 안 · DM · 추억 | `school` |
+| 5 | `carPhoto` | 저녁, F1과 e스포츠 이야기 · DM · 추억 | `school` |
 | 8 | `school` | 점심시간, 교실 | `lunchPause` |
 | 9 | `lunchPause` | 점심시간, 교실 | `library` |
 | 12 | `library` | 방과 후, 조용한 교실 | `libraryNotes` |
@@ -102,7 +106,7 @@
 | 17 | `walk` | 방과 후, 골목길 | `cafe` / `musicChat` |
 | 17 | `cafe` | 골목의 작은 카페 · 추억 | `afterCafe` |
 | 19 | `afterCafe` | 저녁, 메시지 · DM | `musicChat` |
-| 22 | `musicChat` | 저녁, 메시지 · DM | `clubNotice` |
+| 22 | `musicChat` | 저녁, J-POP 플레이리스트 공유 · DM | `clubNotice` |
 | 24 | `clubNotice` | 동아리 활동 안내, 복도 | `clubMedia` / `clubReading` / `clubMove` / `dmNight` |
 | 25 | `clubMedia` | 미디어 동아리 체험실 | `dmNight` |
 | 25 | `clubReading` | 도서관, 책 소개 활동 | `dmNight` |
@@ -127,8 +131,8 @@
 | 38 | `rainB` | 빗속의 거리 · 추억 | `rainFollow` |
 | 39 | `rainFollow` | 다음 날 저녁, 메시지 · DM | `weekendCheck` |
 | 42 | `weekendCheck` | 주말 일정, 메시지 · DM | `trackMemory` |
-| 45 | `trackMemory` | 저녁, 레이싱 약속 · DM | `raceReplay` |
-| 47 | `raceReplay` | 며칠 뒤, 레이싱 리플레이 · 음성 채팅 | `weekend` |
+| 45 | `trackMemory` | 저녁, F1 시청 약속 · DM | `raceReplay` |
+| 47 | `raceReplay` | 며칠 뒤, F1 하이라이트 관람 · 음성 채팅 | `weekend` |
 | 50 | `weekend` | 주말, 공원 | `weekendPhoto` |
 | 53 | `weekendPhoto` | 주말 이후, 공원 | `bookstoreStop` |
 | 55 | `bookstoreStop` | 골목의 소형 서점 · 추억 | `thought` |
@@ -157,7 +161,7 @@
 
 | Day | 장면 | 장소 | 후속 장면 |
 |---:|---|---|---|
-| 89 | `carRecall` | 저녁, 메시지 · DM | `firstTermAfternoon` |
+| 89 | `carRecall` | 저녁, 배경화면 고르기 · DM | `firstTermAfternoon` |
 | 92 | `firstTermAfternoon` | 해 질 무렵, 학교 옥상 | `lastDM` |
 | 96 | `lastDM` | 여름방학 전, 마지막 수업 주간의 메시지 · DM | `final` |
 | 100 | `final` | 1학기 마지막 수업일, 옥상 | `midWait` / `midDating` / `midFriends` / `midDistance` |
@@ -220,7 +224,7 @@
 | 218 | `careerFollow` | 진로 탐색, 학교 특별실 | `weekendPlan` |
 | 220 | `weekendPlan` | 주말 전, 일상 메시지 · DM | `datingWeekend` / `friendWeekend` / `openWeekend` / `ownWeekend` |
 | 223 | `datingWeekend` | 주말, 작은 카페 · 추억 | `weekendAfter` |
-| 223 | `friendWeekend` | 온라인 레이싱, 친구와의 시간 | `weekendAfter` |
+| 223 | `friendWeekend` | 주말, T1 경기와 J-POP · 음성 채팅 | `weekendAfter` |
 | 223 | `openWeekend` | 주말, 공원 산책 | `weekendAfter` |
 | 223 | `ownWeekend` | 자신의 주말 | `weekendAfter` |
 | 226 | `weekendAfter` | 평일의 교실 | `winterWalk` |
@@ -268,7 +272,7 @@
 | Day | 제목 | 발동 |
 |---:|---|---|
 | 1 | 첫 메시지 | `prologue` 도달 |
-| 1 | 출발선의 웃음 | `raceB` 도달 |
+| 1 | 해설보다 큰 웃음 | `raceB` 도달 |
 | 5 | 서로 다른 취향 | `carPhoto` 도달 |
 | 13 | 햇빛이 드는 도서관 | `libraryNotes` 도달 |
 | 17 | 창가의 두 잔 | `cafe` 도달 |
@@ -294,16 +298,16 @@
 | `prologue` | 1. 좋아. 뭐 할까? | 친밀+3, 호감+2 | 준비도+3, 컨디션-3 | `accept` | `race` |
 | `prologue` | 2. 오늘은 좀 피곤해서. 내일 어때? | 신뢰+2 | 컨디션+9 | `respect` | `nextday` |
 | `prologue` | 3. 읽고 나중에 답장한다. | — | — | — | `nextday` |
-| `prologue` | 4. 숙제 끝나고 20분 정도 같이 놀래? | 신뢰+2, 친밀+1 | 준비도+8, 컨디션-3 | `respect` | `race` |
-| `prologue` | 5. 오늘은 게임보다 그냥 잠깐 얘기하고 싶어. | 친밀+2 | — | `smallTalk` | `nextday` |
-| `race` | 1. 좋아. 이번에는 내가 먼저 들어올게. | 친밀+3, 호감+3 | 컨디션-5 | `racing` | `raceB` |
-| `race` | 2. 나도 어려운데 좀 알려줄래? | 신뢰+3, 호감+2 | — | `racing` | `raceB` |
-| `race` | 3. 나는 다른 게임이 더 재밌을 것 같아. | 친밀+1 | 컨디션+4 | — | `morningRoutine` |
-| `race` | 4. 근데 넌 레이싱에서 뭐가 제일 재밌어? | 신뢰+2, 친밀+1 | — | `curiosity` | `raceB` |
-| `race` | 5. 이번엔 기록 말고 같이 천천히 달려보자. | 친밀+3 | — | `sharedPace` | `raceB` |
-| `raceB` | 1. 오늘 네가 가장 재밌었던 코너가 어디였어? | 신뢰+1, 친밀+1 | — | `trackTalk` | `morningRoutine` |
-| `raceB` | 2. 나 오늘 실수 많이 했지만 재밌었어. | 호감+1, 친밀+2 | — | `sharedJoy` | `morningRoutine` |
-| `raceB` | 3. 내일 일정 있어서 먼저 잘게. 다음에 또 하자. | 신뢰+1 | — | `respect` | `morningRoutine` |
+| `prologue` | 4. 숙제 끝나고 20분 정도 같이 볼래? | 신뢰+2, 친밀+1 | 준비도+8, 컨디션-3 | `respect` | `race` |
+| `prologue` | 5. 오늘은 경기보다 그냥 잠깐 얘기하고 싶어. | 친밀+2 | — | `smallTalk` | `nextday` |
+| `race` | 1. 좋아. 다음 세트도 같이 응원하자. | 친밀+3, 호감+3 | 컨디션-5 | `racing` | `raceB` |
+| `race` | 2. 나 아직 잘 모르는데 경기 보는 법 좀 알려줄래? | 신뢰+3, 호감+2 | — | `racing` | `raceB` |
+| `race` | 3. 오늘은 다른 할 일이 있어서 여기까지만 볼래. | 친밀+1 | 컨디션+4 | — | `morningRoutine` |
+| `race` | 4. 케리아를 그렇게 좋아하게 된 이유가 있어? | 신뢰+2, 친밀+1 | — | `curiosity` | `raceB` |
+| `race` | 5. 우리 승패에 너무 연연하지 말고 그냥 재밌게 보자. | 친밀+3 | — | `sharedPace` | `raceB` |
+| `raceB` | 1. 오늘 가장 인상 깊었던 플레이는 뭐였어? | 신뢰+1, 친밀+1 | — | `trackTalk` | `morningRoutine` |
+| `raceB` | 2. 나 경기 같이 보니까 생각보다 재밌었어. | 호감+1, 친밀+2 | — | `sharedJoy` | `morningRoutine` |
+| `raceB` | 3. 내일 일정 있어서 먼저 잘게. 다음에 또 보자. | 신뢰+1 | — | `respect` | `morningRoutine` |
 | `nextday` | 1. 응. 점심에 보자. | 호감+2, 친밀+2 | — | `accept` | `morningRoutine` |
 | `nextday` | 2. 어제 못 놀아서 미안해. | 신뢰+3 | — | — | `morningRoutine` |
 | `nextday` | 3. 오늘도 할 일이 좀 있어. | 신뢰+1 | — | — | `morningRoutine` |
@@ -312,9 +316,9 @@
 | `morningRoutine` | 1. 오늘은 같이 교실까지 가자. | 친밀+1 | — | — | `carPhoto` |
 | `morningRoutine` | 2. 아침에 어떤 걸 할 때 기분이 좋아? | 신뢰+1 | — | `morningSong` | `carPhoto` |
 | `morningRoutine` | 3. 나는 오늘 준비할 게 있어서 먼저 갈게. | — | 준비도+3 | — | `carPhoto` |
-| `carPhoto` | 1. 엔진 소리 중에 특히 어떤 느낌이 좋아? | 신뢰+2, 친밀+1 | — | `carDetail` | `school` |
-| `carPhoto` | 2. 좋아하는 차가 생긴 계기가 있었어? | 신뢰+2 | — | `carDetail` | `school` |
-| `carPhoto` | 3. 나는 다른 차가 더 좋은데 네 취향도 이해돼. | 친밀+2 | — | `differentTaste` | `school` |
+| `carPhoto` | 1. F1에서 특히 어떤 순간이 제일 재밌어? | 신뢰+2, 친밀+1 | — | `carDetail` | `school` |
+| `carPhoto` | 2. 케리아 좋아하게 된 계기도 궁금해. | 신뢰+2 | — | `carDetail` | `school` |
+| `carPhoto` | 3. 난 보는 포인트가 좀 달라도 네가 왜 좋아하는지 알겠어. | 친밀+2 | — | `differentTaste` | `school` |
 | `carPhoto` | 4. 오케이! 오늘은 좀 피곤해서 나중에 더 얘기하자. | 신뢰+1 | — | `respect` | `school` |
 | `school` | 1. ㅋㅋㅋ 다음 것도 보여줘. | 친밀+3, 호감+2 | — | — | `lunchPause` |
 | `school` | 2. 영상보다 네 반응이 더 웃겨. | 신뢰+2 | — | — | `lunchPause` |
@@ -346,9 +350,9 @@
 | `afterCafe` | 1. 좋아. 다음에는 네가 가보고 싶은 데도 알려줘. | 신뢰+1 | — | — | `musicChat` |
 | `afterCafe` | 2. 다음엔 복숭아 아이스티 있는 곳도 찾아보자. | 호감+1 | — | `rememberDrink` / 기억:learnedDrink | `musicChat` |
 | `afterCafe` | 3. 이번 주는 조금 바쁠 것 같아. 다음 주에 얘기하자. | 신뢰+1 | 컨디션+5 | — | `musicChat` |
-| `musicChat` | 1. 마지막 부분에서 정확히 뭐가 좋았어? | 신뢰+2, 친밀+1 | — | `musicDetail` | `clubNotice` |
-| `musicChat` | 2. 좋아했다니 다행이야. 네 추천도 꼭 듣고 싶어. | 친밀+2, 호감+1 | — | `musicShare` | `clubNotice` |
-| `musicChat` | 3. 나는 가사 쪽이 좋았어. 네 감상이랑 좀 다르네. | 친밀+2 | — | `differentTaste` | `clubNotice` |
+| `musicChat` | 1. 수평선 마지막 부분에서 어떤 느낌이 제일 좋아? | 신뢰+2, 친밀+1 | — | `musicDetail` | `clubNotice` |
+| `musicChat` | 2. 다음엔 베텔기우스도 같이 들어보자. | 친밀+2, 호감+1 | — | `musicShare` | `clubNotice` |
+| `musicChat` | 3. 나는 LOSER 같은 리듬도 되게 좋아해. | 친밀+2 | — | `differentTaste` | `clubNotice` |
 | `musicChat` | 4. 오늘은 여기까지 듣고 쉬어야겠다. 내일 얘기하자. | 신뢰+1 | — | `respect` | `clubNotice` |
 | `clubNotice` | 1. 영상이나 사진 만드는 체험에 가볼래. | — | — | `clubCreative` | `clubMedia` |
 | `clubNotice` | 2. 도서실의 책 소개 활동을 해보고 싶어. | — | 준비도+5 | — | `clubReading` |
@@ -408,14 +412,14 @@
 | `weekendCheck` | 1. 오후에 가능한 시간을 확인해서 알려줄게. | 신뢰+1 | — | — | `trackMemory` |
 | `weekendCheck` | 2. 내가 오후에 두 시간 정도 가능해. 짧게 만나도 괜찮아? | 친밀+1 | — | — | `trackMemory` |
 | `weekendCheck` | 3. 일정이 아직 확실하지 않아. 미리 약속을 정하지 말자. | — | 컨디션+5 | — | `trackMemory` |
-| `trackMemory` | 1. 몬차 어때? 빠르게 달리는 게 재밌으니까. | 친밀+1 | — | `tryMonza` | `raceReplay` |
-| `trackMemory` | 2. 스즈카는 어때? 코너가 재미있잖아. | 친밀+1 | — | `trySuzuka` | `raceReplay` |
-| `trackMemory` | 3. 스파 프랑코샹으로 할까? | 호감+2, 친밀+2, 신뢰+1 | — | `rememberTrack` / 기억:learnedTrack | `raceReplay` |
-| `trackMemory` | 4. 뉘르부르크링 어때? 긴 코스로 가보자. | 친밀+1 | — | `tryRing` | `raceReplay` |
-| `trackMemory` | 5. 오늘 네가 달리고 싶은 곳은 어디야? | 신뢰+2 | — | `currentPreference` | `raceReplay` |
-| `trackMemory` | 6. 난 오늘 쉬고 싶어. 다음에 같이 하자. | 신뢰+1 | — | `respect` | `raceReplay` |
-| `raceReplay` | 1. 이번에 제일 신경 쓴 부분이 뭐야? | 신뢰+2 | — | — | `weekend` |
-| `raceReplay` | 2. 스파에서 좋아했던 구간도 다시 달려보면 좋겠다. | 호감+1 | — | `rememberTrack` / 기억:learnedTrack | `weekend` |
+| `trackMemory` | 1. 몬차 경기 하이라이트 어때? | 친밀+1 | — | `tryMonza` | `raceReplay` |
+| `trackMemory` | 2. 스즈카 그랑프리 다시보기는 어때? | 친밀+1 | — | `trySuzuka` | `raceReplay` |
+| `trackMemory` | 3. 네가 좋아하는 스파 프랑코샹 경기 볼까? | 호감+2, 친밀+2, 신뢰+1 | — | `rememberTrack` / 기억:learnedTrack | `raceReplay` |
+| `trackMemory` | 4. 실버스톤 경기 하이라이트 어때? | 친밀+1 | — | `tryRing` | `raceReplay` |
+| `trackMemory` | 5. 오늘 네가 보고 싶은 그랑프리는 어디야? | 신뢰+2 | — | `currentPreference` | `raceReplay` |
+| `trackMemory` | 6. 난 오늘 쉬고 싶어. 다음에 같이 보자. | 신뢰+1 | — | `respect` | `raceReplay` |
+| `raceReplay` | 1. 저 장면에서 어떤 전략이 좋았다고 생각해? | 신뢰+2 | — | — | `weekend` |
+| `raceReplay` | 2. 스파 오 루주 구간 하이라이트도 다음에 같이 보자. | 호감+1 | — | `rememberTrack` / 기억:learnedTrack | `weekend` |
 | `raceReplay` | 3. 나도 내가 좋아하는 분야에서 그런 경험이 있었어. | 친밀+2 | — | — | `weekend` |
 | `weekend` | 1. 네가 먹고 싶은 걸로 하자. | 호감+3, 신뢰+2 | — | — | `weekendPhoto` |
 | `weekend` | 2. 처음 가보는 데 골라보자. | 친밀+3, 설렘+2 | — | `newplace` | `weekendPhoto` |
@@ -496,7 +500,7 @@
 | `lastDM` | 1. 응. 마지막 날 편하게 얘기하자. | 신뢰+2 | — | `listen` | `final` |
 | `lastDM` | 2. 나도 하고 싶은 이야기가 있어. 우리 서로 이야기하자. | 설렘+2, 신뢰+1 | — | `honest` | `final` |
 | `lastDM` | 3. 지난번 노래, 처음 잔잔하게 시작하는 부분이 좋다고 했었나? | 친밀+1 | — | `musicRecallAttempt` / 기억:learnedMusic | `final` |
-| `lastDM` | 4. 지난번 노래 마지막에 소리 커지는 부분 있잖아. 오늘 다시 들었어. | 호감+2, 신뢰+1 | — | `rememberMusic` / 기억:learnedMusic | `final` |
+| `lastDM` | 4. 지난번 수평선 마지막에 소리 커지는 부분 있잖아. 오늘 다시 들었어. | 호감+2, 신뢰+1 | — | `rememberMusic` / 기억:learnedMusic | `final` |
 | `lastDM` | 5. 마지막 날이라고 뭐든 결정할 필요는 없어. 천천히 이야기하자. | 신뢰+2 | — | `respect` | `final` |
 | `final` | 1. 좋아해. 친구로서와는 조금 다른 마음이야. | 설렘+5, 신뢰+1 | — | `midConfess` | `midWait` / midDating |
 | `final` | 2. 네가 어떤 마음인지 먼저 듣고 싶어. | 신뢰+3, 설렘+2 | — | `midListen` | `midWait` / midDating |
@@ -604,7 +608,7 @@
 | `careerSurvey` | 2. 예술·콘텐츠 분야에 관심이 있다. | — | 진로: 예술·콘텐츠, 준비도+6 | `careerChosen` | `careerDM` |
 | `careerSurvey` | 3. 사람을 돕거나 사회를 이해하는 분야를 생각하고 있다. | — | 진로: 사회·인문, 준비도+6 | `careerChosen` | `careerDM` |
 | `careerSurvey` | 4. 아직 정하지 못했다. 여러 분야를 탐색하고 싶다. | — | 진로: 탐색 중, 컨디션+5 | — | `careerDM` |
-| `careerDM` | 1. 자동차에서 어떤 일을 가장 해보고 싶은지도 궁금해. | 신뢰+2 | — | `careerInterest` | `careerFollow` |
+| `careerDM` | 1. 그 취미들 중에 직접 해보고 싶은 일도 있어? | 신뢰+2 | — | `careerInterest` | `careerFollow` |
 | `careerDM` | 2. 꼭 지금 정할 필요는 없으니 천천히 알아보자. | 신뢰+1 | — | — | `careerFollow` |
 | `careerDM` | 3. 서로 관심 있는 분야를 찾아보고 다음에 이야기하자. | 친밀+1 | 준비도+6 | `careerInterest` | `careerFollow` |
 | `careerDM` | 4. 내가 좋아하는 분야는 있지만 네가 원하는 길도 따로 있을 수 있지. | 신뢰+2 | — | — | `careerFollow` |
@@ -612,7 +616,7 @@
 | `careerFollow` | 2. 네가 원하는 방식으로 결정할 때까지 기다릴게. | 신뢰+1 | — | — | `weekendPlan` |
 | `careerFollow` | 3. 나도 내 진로에 대해 조금 더 구체적으로 찾아볼래. | — | 준비도+8 | — | `weekendPlan` |
 | `weekendPlan` | 1. 연인으로서 작은 데이트를 하고 싶어. 시간 맞춰볼까? | 호감+2, 설렘+1 | — | `weekendDate` / 관계:dating | `datingWeekend` |
-| `weekendPlan` | 2. 친구끼리 게임 한 판 하자. 예전처럼! | 친밀+2 | — | `friendActivity` / 관계:friends | `friendWeekend` |
+| `weekendPlan` | 2. 친구끼리 T1 경기 같이 볼까? 예전처럼! | 친밀+2 | — | `friendActivity` / 관계:friends | `friendWeekend` |
 | `weekendPlan` | 3. 산책하면서 조금 더 이야기하고 싶어. | 신뢰+1 | — | `sharedPace` / 관계:undecided | `openWeekend` |
 | `weekendPlan` | 4. 이번 주말에는 공부나 쉬는 시간을 갖고 싶어. | — | 준비도+8, 컨디션+14 | — | `ownWeekend` |
 | `weekendPlan` | 5. 당분간은 서로 편한 시간을 갖는 게 좋겠어. | — | 컨디션+14 | 관계:distance | `ownWeekend` |
@@ -620,9 +624,9 @@
 | `datingWeekend` | 2. 나도 공부해야 할 게 많아. 우리 각자 목표를 정하고 응원하자. | 신뢰+2 | 준비도+7 | — | `weekendAfter` |
 | `datingWeekend` | 3. 오늘은 같이 있는 이 시간부터 즐기자. | 호감+1, 친밀+2 | — | — | `weekendAfter` |
 | `datingWeekend` | 4. 서로 보고 싶어도 일정이 안 맞을 수 있으니 편한 연락 방법을 정해보자. | 신뢰+2 | — | `futureRespect` | `weekendAfter` |
-| `friendWeekend` | 1. 좋아하는 코스를 고르고 가볍게 달리자. | 친밀+2 | — | — | `weekendAfter` |
-| `friendWeekend` | 2. 서로 바쁘니까 짧게 한 판 하고 각자 쉬자. | 신뢰+1 | 컨디션+10 | — | `weekendAfter` |
-| `friendWeekend` | 3. 이번엔 서로 다른 차로 타보고 느낌을 비교하자. | 친밀+2 | — | `friendActivity` | `weekendAfter` |
+| `friendWeekend` | 1. 케리아 플레이 같이 보면서 이야기하자. | 친밀+2 | — | — | `weekendAfter` |
+| `friendWeekend` | 2. 서로 바쁘니까 하이라이트만 짧게 보고 각자 쉬자. | 신뢰+1 | 컨디션+10 | — | `weekendAfter` |
+| `friendWeekend` | 3. 오늘 서로 좋아하는 J-POP도 한 곡씩 들려주자. | 친밀+2 | — | `friendActivity` | `weekendAfter` |
 | `openWeekend` | 1. 요즘 네가 무슨 생각을 하는지 더 알아보고 싶어. | 신뢰+2, 설렘+1 | — | — | `weekendAfter` |
 | `openWeekend` | 2. 오늘은 편하게 걷고 나중에 마음을 생각해보자. | 친밀+2 | — | — | `weekendAfter` |
 | `openWeekend` | 3. 나도 아직 잘 모르겠어. 그래도 오늘 즐거웠어. | 신뢰+1 | — | — | `weekendAfter` |
@@ -639,10 +643,12 @@
 | `lateTalk` | 1. 나도 좋아해. 우리 연인으로 만나 볼래? | 신뢰+2, 설렘+3 | — | `startedDating` / 관계변경:dating | `winterLetter` |
 | `lateTalk` | 2. 좋은 친구로 남는 게 지금은 더 편해. | 신뢰+1 | — | 관계변경:friends | `winterLetter` |
 | `lateTalk` | 3. 지금은 결정을 내리지 않고 천천히 알아가자. | 신뢰+2 | — | 관계변경:undecided | `winterLetter` |
-| `winterLetter` | 1. 처음 차 이야기할 때 엄청 신나서 말하던 게 기억나. | 친밀+1 | — | — | `counselorVisit` |
-| `winterLetter` | 2. 네가 자연흡기 엔진 소리를 좋아한다고 설명하던 날도 기억나. | 호감+1 | — | `rememberCar` / 기억:learnedCar | `counselorVisit` |
+| `winterLetter` | 1. 처음 네가 좋아하는 경기 얘기할 때 신나던 게 기억나. | 친밀+1 | — | — | `counselorVisit` |
+| `winterLetter` | 2. 네가 911 GT3 엔진 소리 좋아한다고 설명해 준 날도 기억나. | 호감+1 | — | `rememberCar` / 기억:learnedCar | `counselorVisit` |
 | `winterLetter` | 3. 같이 공부하거나 각자 할 일을 응원했던 순간들도 좋았어. | 신뢰+1 | — | `schoolReflect` | `counselorVisit` |
 | `winterLetter` | 4. 오늘은 피곤하니까 내일 더 이야기하자. | — | 컨디션+10 | — | `counselorVisit` |
+| `winterLetter` | 5. T1 경기 보다 케리아 생각났어. 네가 팀원을 챙기는 플레이가 좋다고 했잖아. | 호감+2, 신뢰+1 | — | `rememberEsports` / 기억:learnedEsports | `counselorVisit` |
+| `winterLetter` | 6. 네가 좋아하는 J-POP 다섯 곡으로 플레이리스트 만들어 봤어. | 호감+2, 친밀+1 | — | `rememberArtists` / 기억:learnedArtists | `counselorVisit` |
 | `counselorVisit` | 1. 내가 관심 있는 분야를 조금 더 구체적으로 생각했어. | — | 준비도+6 | `careerChosen` | `winterPrep` |
 | `counselorVisit` | 2. 아직 확실하지 않지만 탐색할 수 있다는 게 마음 편했어. | 신뢰+1 | 컨디션+7 | — | `winterPrep` |
 | `counselorVisit` | 3. 내가 할 수 있는 작은 준비 하나부터 시작하려고. | — | 준비도+9 | — | `winterPrep` |
