@@ -6,13 +6,15 @@ const api=window.VN_CG,story=window.VN_STORY;
 const seenOutfits=new Set(),seenMoods=new Set();
 let scenes=0,lines=0,bytes=0;
 for(const [outfit] of Object.entries(api.outfits)){
-  const file=new URL('./assets/cg/'+outfit+'.webp',import.meta.url);
-  assert.ok(existsSync(file));bytes+=statSync(file).size;
   for(const mood of api.expressions){
+    const url='assets/cg-ultra/'+outfit+'-'+mood+'.webp';
+    const file=new URL('./'+url,import.meta.url);
+    assert.ok(existsSync(file),url);bytes+=statSync(file).size;
     const el={style:{},dataset:{}},row=api.expressions.indexOf(mood);
-    api.style(el,{outfit,mood,row,url:'assets/cg/'+outfit+'.webp'});
+    api.style(el,{outfit,mood,row,url});
     assert.equal(el.dataset.outfit,outfit);assert.equal(el.dataset.mood,mood);
-    assert.equal(el.style.backgroundPosition,'50% '+(row/6*100)+'%');
+    assert.equal(el.style.backgroundPosition,'center');
+    assert.equal(el.style.backgroundImage,'url("'+url+'")');
   }
 }
 for(const [id,node] of Object.entries(story)){
@@ -23,7 +25,7 @@ for(const [id,node] of Object.entries(story)){
   }
   for(let i=0;i<node.lines.length;i++){
     const cg=api.pick(id,node,node,i);
-    if(cg)assert.ok(api.outfits[cg.outfit]&&api.expressions[cg.row]===cg.mood);
+    if(cg){assert.ok(api.outfits[cg.outfit]&&api.expressions[cg.row]===cg.mood);assert.ok(existsSync(new URL('./'+cg.url,import.meta.url)),cg.url);}
   }
 }
 assert.equal(api.count,98);assert.equal(seenOutfits.size,14);assert.equal(seenMoods.size,7);

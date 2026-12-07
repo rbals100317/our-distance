@@ -1,4 +1,4 @@
-/* 98 original supplied illustrations: 14 wardrobe sets × seven expressions. */
+/* 98 Ultra 2X illustrations, individually loaded at their supplied resolution. */
 (()=>{
   const expressions=["neutral","happy","shy","sad","angry","interested","sulking"];
   const outfits={
@@ -52,13 +52,15 @@
     const relevant=seen.at(-1)||former.at(-1);
     if(!relevant&&!(base.lines||[]).some(l=>l[0]==="y")&&!(current.lines||[]).some(l=>l[0]==="y"))return null;
     const outfit=outfitFor(id,base),mood=moodFor(id,relevant),row=expressions.indexOf(mood);
-    return {outfit,mood,row,label:outfits[outfit],url:"assets/cg/"+outfit+".webp"};
+    return {outfit,mood,row,label:outfits[outfit],url:"assets/cg-ultra/"+outfit+"-"+mood+".webp"};
   }
   function style(el,selection){
     if(!el||!selection)return;
     el.style.backgroundImage='url("'+selection.url+'")';
-    el.style.backgroundPosition="50% "+(selection.row/6*100)+"%";
+    el.style.backgroundPosition="center";
     el.dataset.outfit=selection.outfit;el.dataset.mood=selection.mood;
   }
-  window.VN_CG=Object.freeze({outfits,expressions,outfitFor,moodFor,pick,style,count:Object.keys(outfits).length*expressions.length});
+  const preloaded=new Set();
+  function preload(selection){if(!selection||typeof Image==="undefined"||preloaded.has(selection.url))return;preloaded.add(selection.url);const pic=new Image();pic.decoding="async";pic.src=selection.url;}
+  window.VN_CG=Object.freeze({outfits,expressions,outfitFor,moodFor,pick,style,preload,count:Object.keys(outfits).length*expressions.length});
 })();

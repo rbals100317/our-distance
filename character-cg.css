@@ -1,7 +1,7 @@
-/* The source illustrations are 16:9 full-frame CGs. Each WebP stores seven vertical frames. */
-.cg-layer{position:absolute;inset:0;z-index:-3;overflow:hidden;pointer-events:none;background:transparent}
-.cg-layer::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,22,40,.06) 0%,rgba(25,21,37,.04) 48%,rgba(24,19,37,.22) 72%,rgba(21,17,33,.88) 100%)}
-.cg-frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:max(100vw,177.77778vh);height:max(56.25vw,100vh);background-repeat:no-repeat;background-size:100% 700%;background-position:50% 0%}
+/* Ultra 2X full-frame artwork. Fit the entire picture instead of cropping to cover. */
+.cg-layer{position:absolute;inset:var(--cg-top,69px) 0 var(--cg-bottom,207px);z-index:-3;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,#1d1b3024,#211a3360);display:grid;place-items:center}
+.cg-layer::after{content:"";position:absolute;inset:0;pointer-events:none;background:none}
+.cg-frame{position:absolute;inset:0;width:100%;height:100%;background-repeat:no-repeat;background-size:contain;background-position:center}
 .cg-layer[data-time="morning"] .cg-frame{filter:saturate(.94) brightness(1.04)}
 .cg-layer[data-time="evening"] .cg-frame{filter:sepia(.09) saturate(.92) brightness(.91)}
 .cg-layer[data-time="night"] .cg-frame{filter:saturate(.86) brightness(.85)}
@@ -9,10 +9,15 @@
 .app.has-cg .side-note{background:linear-gradient(90deg,#201a32bb,#201a3240);border:1px solid #fff1;border-left:0;padding:12px 15px;border-radius:0 12px 12px 0;box-shadow:0 12px 35px #22183022}
 .app.has-cg .side-note .chapter{color:#fff7fc;text-shadow:0 2px 9px #3b2949}.app.has-cg .side-note .date{color:#f5e9f3}
 .app.has-cg .vn-gauge{background:linear-gradient(140deg,#211e35ba,#34263fba);border-color:#f7dce45c}
+.app.has-cg:not(.cg-dm) .textbox .actions.has-choices{position:static;left:auto;bottom:auto;transform:none;width:100%;max-height:min(28dvh,208px);grid-template-columns:repeat(2,minmax(0,1fr));padding:4px 0;gap:7px}
+.app.has-cg:not(.cg-dm) .textbox .actions.has-choices .choice{padding:8px 11px;line-height:1.4}
+.app.cg-dm .cg-layer{inset:0}
 .app.cg-dm .cg-layer::after{background:linear-gradient(180deg,#211b3733,#211b376e 65%,#171322c9)}
 .dm-cg-card{overflow:hidden;border-radius:13px;border:1px solid #fff2;background:#302a40;margin-top:-5px;box-shadow:0 10px 20px #16122422}
-.dm-cg-frame{aspect-ratio:16/9;width:100%;background-size:100% 700%;background-repeat:no-repeat}
+.dm-cg-frame{aspect-ratio:1672/941;width:100%;background-size:contain;background-repeat:no-repeat;background-position:center}
 .dm-cg-caption{color:#d7c7dc;font-size:.72rem;padding:8px 10px}
-.dm-header-art{display:none;width:90px;aspect-ratio:16/9;border-radius:9px;border:1px solid #fff2;background-size:100% 700%;background-repeat:no-repeat;flex:0 0 auto}
-@media(max-width:700px){.cg-frame{width:max(100vw,177.77778dvh);height:max(56.25vw,100dvh)}.dm-header-art{display:block;width:73px;margin-left:auto}.dm-header .dm-count{margin-left:0}.app.has-cg .side-note{max-width:135px;padding:7px 9px}.app.has-cg .side-note .location{font-size:.82rem}}
-@media(max-height:470px){.dm-cg-card{display:none}.dm-header-art{display:block;width:70px;margin-left:auto}}
+.dm-header-art{display:none;width:90px;aspect-ratio:1672/941;border-radius:9px;border:1px solid #fff2;background-size:contain;background-repeat:no-repeat;background-position:center;flex:0 0 auto}
+@media(max-width:700px){.cg-layer{inset:var(--cg-top,62px) 0 var(--cg-bottom,199px)}.dm-header-art{display:block;width:73px;margin-left:auto}.dm-header .dm-count{margin-left:0}.app.has-cg .side-note{max-width:135px;padding:7px 9px}.app.has-cg .side-note .location{font-size:.82rem}}
+@media(max-height:470px){.cg-layer{inset:var(--cg-top,49px) 0 var(--cg-bottom,125px)}.dm-cg-card{display:none}.dm-header-art{display:block;width:70px;margin-left:auto}}
+@media(max-width:700px){.app.has-cg:not(.cg-dm) .textbox .actions.has-choices{grid-template-columns:1fr;max-height:24dvh}}
+@media(max-height:470px){.app.has-cg:not(.cg-dm) .textbox .actions.has-choices{max-height:20dvh}.app.has-cg:not(.cg-dm) .textbox .actions.has-choices .choice{padding:5px 8px;font-size:.78rem}}
