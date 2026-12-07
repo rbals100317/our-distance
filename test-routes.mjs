@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 globalThis.window={};
 await import('./story-data.js');
 await import('./story-extra.js');
+await import('./dialogue-rewrite.js');
 await import('./scene-art.js');
 const html = readFileSync(new URL('./index.html', import.meta.url),'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
