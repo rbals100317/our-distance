@@ -45,6 +45,20 @@
     if(/[?？]$|궁금|어떤|왜 그|뭐 할|뭔데|어때|어떤 느낌/.test(t))return "interested";
     return "neutral";
   }
+  // Full CGs contain their own scenery; a separate panel preserves location continuity.
+  function modeFor(id,node){
+    if(node.dm)return "dm";
+    if(node.theme==="racing")return "remote";
+    const outfit=outfitFor(id,node),theme=node.theme;
+    // Actual backdrops supplied in the 14 wardrobe sets.
+    if(theme==="hallway"&&outfit==="UNI_A")return "full";
+    if(theme==="classroom"&&outfit==="UNI_B")return "full";
+    if(theme==="gym"&&outfit.startsWith("SPORT_"))return "full";
+    if(theme==="park"&&/^(SPR_A|SUM_[AB]|AUT_[AB]|WIN_[AB])$/.test(outfit))return "full";
+    if(theme==="cafe"&&outfit==="SPR_B")return "full";
+    if(theme==="bedroom"&&id!=="lastStudy"&&outfit.startsWith("PJ_"))return "full";
+    return "context";
+  }
   function pick(id,base,current,lineIndex,reply=false){
     if(!base||!current)return null;
     const seen=(current.lines||[]).slice(0,lineIndex+1).filter(l=>l[0]==="y");
@@ -52,7 +66,7 @@
     const relevant=seen.at(-1)||former.at(-1);
     if(!relevant&&!(base.lines||[]).some(l=>l[0]==="y")&&!(current.lines||[]).some(l=>l[0]==="y"))return null;
     const outfit=outfitFor(id,base),mood=moodFor(id,relevant),row=expressions.indexOf(mood);
-    return {outfit,mood,row,label:outfits[outfit],url:"assets/cg-ultra/"+outfit+"-"+mood+".webp"};
+    return {outfit,mood,row,mode:modeFor(id,base),label:outfits[outfit],url:"assets/cg-ultra/"+outfit+"-"+mood+".webp"};
   }
   function style(el,selection){
     if(!el||!selection)return;
@@ -62,5 +76,5 @@
   }
   const preloaded=new Set();
   function preload(selection){if(!selection||typeof Image==="undefined"||preloaded.has(selection.url))return;preloaded.add(selection.url);const pic=new Image();pic.decoding="async";pic.src=selection.url;}
-  window.VN_CG=Object.freeze({outfits,expressions,outfitFor,moodFor,pick,style,preload,count:Object.keys(outfits).length*expressions.length});
+  window.VN_CG=Object.freeze({outfits,expressions,outfitFor,moodFor,modeFor,pick,style,preload,count:Object.keys(outfits).length*expressions.length});
 })();

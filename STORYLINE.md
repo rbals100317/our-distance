@@ -1,4 +1,4 @@
-# 우리 사이의 거리 — 스토리라인 및 트리거 (DEMO 0.7)
+# 우리 사이의 거리 — 스토리라인 및 트리거 (DEMO 0.10)
 
 **메인 메시지: 남에게 진심으로 관심을 갖자.**
 
@@ -128,7 +128,7 @@
 | 39 | `rainFollow` | 다음 날 저녁, 메시지 · DM | `weekendCheck` |
 | 42 | `weekendCheck` | 주말 일정, 메시지 · DM | `trackMemory` |
 | 45 | `trackMemory` | 저녁, 레이싱 약속 · DM | `raceReplay` |
-| 47 | `raceReplay` | 온라인 레이싱, 기록 이야기 | `weekend` |
+| 47 | `raceReplay` | 며칠 뒤, 레이싱 리플레이 · 음성 채팅 | `weekend` |
 | 50 | `weekend` | 주말, 공원 | `weekendPhoto` |
 | 53 | `weekendPhoto` | 주말 이후, 공원 | `bookstoreStop` |
 | 55 | `bookstoreStop` | 골목의 소형 서점 · 추억 | `thought` |
@@ -340,7 +340,7 @@
 | `walk` | 5. 오늘은 집에 일찍 가야 해. 대신 다음에 내가 먼저 물어볼게. | 신뢰+2 | — | `respect` | `musicChat` |
 | `cafe` | 1. 나도 너랑 있을 때 그래. | 신뢰+3, 설렘+3, 호감+2 | — | `honest` | `afterCafe` |
 | `cafe` | 2. 네가 쉬지 않고 말하는 덕분인가 봐.ㅋㅋ | 친밀+3, 호감+1 | — | — | `afterCafe` |
-| `cafe` | 3. 그렇구나. 음료 맛있어서 다행이네. | 친밀+1 | — | — | `afterCafe` |
+| `cafe` | 3. 아까 새로 시킨 음료 어땠어? 나도 다음에 먹어볼까. | 친밀+1 | — | — | `afterCafe` |
 | `cafe` | 4. 어떤 순간에 그렇게 편하다고 느꼈어? | 신뢰+3 | — | `cafeDetail` | `afterCafe` |
 | `cafe` | 5. 나도 편해. 그래도 혼자 있고 싶은 날은 편하게 말해줘. | 신뢰+3, 친밀+1 | — | `respect` | `afterCafe` |
 | `afterCafe` | 1. 좋아. 다음에는 네가 가보고 싶은 데도 알려줘. | 신뢰+1 | — | — | `musicChat` |
@@ -414,7 +414,7 @@
 | `trackMemory` | 4. 뉘르부르크링 어때? 긴 코스로 가보자. | 친밀+1 | — | `tryRing` | `raceReplay` |
 | `trackMemory` | 5. 오늘 네가 달리고 싶은 곳은 어디야? | 신뢰+2 | — | `currentPreference` | `raceReplay` |
 | `trackMemory` | 6. 난 오늘 쉬고 싶어. 다음에 같이 하자. | 신뢰+1 | — | `respect` | `raceReplay` |
-| `raceReplay` | 1. 그 과정이 재밌다는 말 이해돼. 어떤 부분부터 연습했어? | 신뢰+2 | — | — | `weekend` |
+| `raceReplay` | 1. 이번에 제일 신경 쓴 부분이 뭐야? | 신뢰+2 | — | — | `weekend` |
 | `raceReplay` | 2. 스파에서 좋아했던 구간도 다시 달려보면 좋겠다. | 호감+1 | — | `rememberTrack` / 기억:learnedTrack | `weekend` |
 | `raceReplay` | 3. 나도 내가 좋아하는 분야에서 그런 경험이 있었어. | 친밀+2 | — | — | `weekend` |
 | `weekend` | 1. 네가 먹고 싶은 걸로 하자. | 호감+3, 신뢰+2 | — | — | `weekendPhoto` |
@@ -502,10 +502,10 @@
 | `final` | 2. 네가 어떤 마음인지 먼저 듣고 싶어. | 신뢰+3, 설렘+2 | — | `midListen` | `midWait` / midDating |
 | `final` | 3. 나는 지금 좋은 친구로 지내는 게 좋아. | 친밀+2 | — | `midFriend` | `midFriends` |
 | `final` | 4. 잠깐만... 아직 뭐라고 해야 할지 모르겠어. | — | — | `midWait` | `midWait` |
-| `final` | 5. 나는 너를 더 알아가고 싶어. 넌 어떤 관계가 좋을 것 같아? | 신뢰+3, 설렘+3 | — | `midOpen` | `midWait` / midDating |
+| `final` | 5. 나도 너한테 궁금한 게 많아졌어. 너는 지금 어떤 마음이야? | 신뢰+3, 설렘+3 | — | `midOpen` | `midWait` / midDating |
 | `final` | 6. 지금은 서로 감정을 정리할 시간이 필요할 것 같아. | 신뢰+2 | — | `midWait` | `midWait` |
 | `final` | 7. 지금은 조금 거리를 두고 싶어. | — | — | `midDistance` | `midDistance` |
-| `midDating` | 1. 좋아. 서로를 존중하면서 만나 보자. | 신뢰+2, 설렘+3 | — | `startedDating` / 관계변경:dating | `newDistance` |
+| `midDating` | 1. 좋아. 나도 너랑 만나보고 싶어. | 신뢰+2, 설렘+3 | — | `startedDating` / 관계변경:dating | `newDistance` |
 | `midDating` | 2. 그 말 듣고 기쁘지만, 조금 더 생각한 뒤 만나고 싶어. | 신뢰+1 | — | 관계변경:undecided | `newDistance` |
 | `midDating` | 3. 마음은 고맙지만 친구로 지내고 싶어. | 신뢰+1 | — | 관계변경:friends | `newDistance` |
 | `newDistance` | 1. 연인이라도 서로 편하게 지내는 게 좋겠어. | 신뢰+2 | — | 관계:dating | `breakDM` |
@@ -595,7 +595,7 @@
 | `fieldPhoto` | 2. 나도 오늘 재밌었던 거 하나 보여줄게. | 친밀+2 | — | `mutualShare` | `photoRecall` |
 | `fieldPhoto` | 3. 오늘 즐거웠어. 이제 모이는 시간에 맞춰 가자. | — | 컨디션+5 | — | `photoRecall` |
 | `photoRecall` | 1. 네가 좋아하던 빛이 들어온 사진 기억나. | 호감+1 | — | `photoMemory` / 기억:photoMemory | `libraryFuture` |
-| `photoRecall` | 2. 나한텐 우리가 각자 구경하고 다시 만난 순간이 좋았어. | 친밀+2 | — | — | `libraryFuture` |
+| `photoRecall` | 2. 마지막에 서로 사진 보여주던 순간이 좋았어. | 친밀+2 | — | — | `libraryFuture` |
 | `photoRecall` | 3. 네가 기억하는 장면도 궁금해. | 신뢰+1 | — | — | `libraryFuture` |
 | `libraryFuture` | 1. 흥미 있었던 경험을 하나 이야기해준다. | 친밀+1 | — | — | `careerSurvey` |
 | `libraryFuture` | 2. 나도 아직 고민 중이야. 같이 알아볼까? | 신뢰+1 | 준비도+5 | — | `careerSurvey` |
@@ -636,10 +636,10 @@
 | `winterWalk` | 3. 서로 더 알아가면서 연애를 고민하고 싶어. | 신뢰+2, 설렘+2 | — | `relationshipTalk` | `lateTalk` |
 | `winterWalk` | 4. 요즘 생각이 많아서 조금 천천히 지내고 싶어. | 신뢰+1 | — | 관계변경:undecided | `lateWait` |
 | `winterWalk` | 5. 지금은 거리를 두는 게 서로에게 나을 것 같아. | — | — | 관계변경:distance | `lateDistance` |
-| `lateTalk` | 1. 나도 좋아해. 서로 합의한 관계로 만나 보자. | 신뢰+2, 설렘+3 | — | `startedDating` / 관계변경:dating | `winterLetter` |
+| `lateTalk` | 1. 나도 좋아해. 우리 연인으로 만나 볼래? | 신뢰+2, 설렘+3 | — | `startedDating` / 관계변경:dating | `winterLetter` |
 | `lateTalk` | 2. 좋은 친구로 남는 게 지금은 더 편해. | 신뢰+1 | — | 관계변경:friends | `winterLetter` |
 | `lateTalk` | 3. 지금은 결정을 내리지 않고 천천히 알아가자. | 신뢰+2 | — | 관계변경:undecided | `winterLetter` |
-| `winterLetter` | 1. 처음 레이싱하던 날 네가 웃던 게 기억나. | 친밀+1 | — | — | `counselorVisit` |
+| `winterLetter` | 1. 처음 차 이야기할 때 엄청 신나서 말하던 게 기억나. | 친밀+1 | — | — | `counselorVisit` |
 | `winterLetter` | 2. 네가 자연흡기 엔진 소리를 좋아한다고 설명하던 날도 기억나. | 호감+1 | — | `rememberCar` / 기억:learnedCar | `counselorVisit` |
 | `winterLetter` | 3. 같이 공부하거나 각자 할 일을 응원했던 순간들도 좋았어. | 신뢰+1 | — | `schoolReflect` | `counselorVisit` |
 | `winterLetter` | 4. 오늘은 피곤하니까 내일 더 이야기하자. | — | 컨디션+10 | — | `counselorVisit` |
