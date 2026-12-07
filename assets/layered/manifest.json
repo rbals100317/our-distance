@@ -1,0 +1,60 @@
+{
+  "version": 1,
+  "character": "Kim Yunseo",
+  "format": "webp",
+  "spriteCanvas": { "width": 2048, "height": 3072 },
+  "faceOverlay": { "x": 750, "y": 360, "width": 640, "height": 500 },
+  "backgroundCanvas": { "width": 3344, "height": 1882 },
+  "paths": {
+    "body": "body/{outfit}.webp",
+    "face": "face/{emotion}.webp",
+    "sprite": "sprites/{outfit}-{emotion}.webp",
+    "background": "backgrounds/{scene}.webp"
+  },
+  "outfits": {
+    "SPR_A": "봄 A · 분홍 가디건",
+    "SPR_B": "봄 B · 회색 후드집업",
+    "SUM_A": "여름 A · 티셔츠와 데님",
+    "SUM_B": "여름 B · 하늘색 블라우스",
+    "AUT_A": "가을 A · 니트와 체크스커트",
+    "AUT_B": "가을 B · 네이비 맨투맨",
+    "WIN_A": "겨울 A · 검정 패딩",
+    "WIN_B": "겨울 B · 베이지 코트",
+    "UNI_A": "교복 A · 동복",
+    "UNI_B": "교복 B · 하복",
+    "SPORT_A": "운동복 A · 회색 트레이닝복",
+    "SPORT_B": "운동복 B · 네이비 체육복",
+    "PJ_A": "잠옷 A · 분홍 스트라이프",
+    "PJ_B": "잠옷 B · 파란 체크 홈웨어"
+  },
+  "emotions": {
+    "neutral": "기본",
+    "happy": "기쁨",
+    "angry": "화남",
+    "shy": "부끄러움",
+    "sulking": "토라짐",
+    "sad": "슬픔",
+    "interested": "흥미"
+  },
+  "backgrounds": {
+    "school_classroom-day": "교실 · 낮",
+    "school_classroom-sunset": "교실 · 석양",
+    "school_corridor-day": "학교 복도 · 낮",
+    "school_courtyard-day": "학교 안뜰 · 낮",
+    "school_courtyard-sunset": "학교 안뜰 · 석양",
+    "school_gate-day": "학교 정문 · 낮",
+    "school_gym-day": "체육관 · 낮",
+    "school_library-day": "도서관 · 낮",
+    "school_rooftop-day": "옥상 · 낮",
+    "school_rooftop-sunset": "옥상 · 석양",
+    "school_sportsfield-day": "운동장 · 낮",
+    "residential_street-day": "주택가 · 낮",
+    "residential_street-night": "주택가 · 밤",
+    "cafe-day": "카페 · 낮",
+    "park_spring-day": "공원 · 봄",
+    "park_autumn-day": "공원 · 가을",
+    "park_winter-day": "공원 · 겨울",
+    "home_living-evening": "집 거실 · 저녁",
+    "study_room-evening": "공부방 · 저녁"
+  }
+}

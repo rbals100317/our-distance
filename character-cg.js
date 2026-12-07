@@ -1,4 +1,4 @@
-/* 98 Ultra 2X illustrations, individually loaded at their supplied resolution. */
+/* Layered VN art: 14 bodies, 7 registered face overlays, 19 background illustrations. */
 (()=>{
   const expressions=["neutral","happy","shy","sad","angry","interested","sulking"];
   const outfits={
@@ -45,19 +45,42 @@
     if(/[?？]$|궁금|어떤|왜 그|뭐 할|뭔데|어때|어떤 느낌/.test(t))return "interested";
     return "neutral";
   }
-  // Full CGs contain their own scenery; a separate panel preserves location continuity.
+  const assetRoot="assets/layered/";
+  const backgrounds=["school_classroom-day","school_classroom-sunset","school_corridor-day","school_courtyard-day","school_courtyard-sunset","school_gate-day","school_gym-day","school_library-day","school_rooftop-day","school_rooftop-sunset","school_sportsfield-day","residential_street-day","residential_street-night","cafe-day","park_spring-day","park_autumn-day","park_winter-day","home_living-evening","study_room-evening"];
+  function timeFor(id,node){
+    const loc=node.loc||"";
+    if(id==="race"||id==="raceB"||night.has(id)||/늦은 밤|전날 밤|밤|취침/.test(loc))return "night";
+    if(/저녁|해 질|노을|석양|방과 후/.test(loc)||["gradEnd","afterCafe"].includes(id))return "evening";
+    if(/아침|등굣길/.test(loc))return "morning";
+    return "day";
+  }
+  function backgroundFor(id,node){
+    const theme=node.theme,time=timeFor(id,node),eve=time==="evening",nighttime=time==="night",s=season(node.day||1);
+    if(["relayPractice","teamPractice","sportsDay","endOfExams"].includes(id))return "school_sportsfield-day";
+    if(id==="gradEnd")return "school_courtyard-sunset";
+    if(id==="graduationPhoto")return "school_courtyard-day";
+    if(id==="lastStudy"||id==="examRest"||id==="ownWeekend"||id==="vacation")return "study_room-evening";
+    if(node.dm||theme==="dm"||theme==="night"||theme==="bedroom")return id==="prologue"||id==="careerDM"||id==="postExamMessage"?"study_room-evening":"home_living-evening";
+    if(theme==="classroom"||theme==="clubroom")return eve?"school_classroom-sunset":"school_classroom-day";
+    if(theme==="hallway")return "school_corridor-day";
+    if(theme==="library")return "school_library-day";
+    if(theme==="schoolgate"||theme==="graduationgate")return "school_gate-day";
+    if(theme==="gym")return "school_gym-day";
+    if(theme==="sportsfield")return "school_sportsfield-day";
+    if(theme==="rooftop"||theme==="sunset")return eve||nighttime?"school_rooftop-sunset":"school_rooftop-day";
+    if(theme==="street"||theme==="rain")return nighttime||/저녁|밤/.test(node.loc)?"residential_street-night":"residential_street-day";
+    if(theme==="cafe")return "cafe-day";
+    if(theme==="park")return s==="WIN"?"park_winter-day":s==="AUT"?"park_autumn-day":s==="SPR"?"park_spring-day":null;
+    // There is no exact provided racing rig, station, auditorium or bookstore.
+    return null;
+  }
+  function sceneArt(id,node){const key=backgroundFor(id,node);return key?'url("'+assetRoot+'backgrounds/'+key+'.webp")':window.SCENE_ART.get(node.theme);}
+  // The body is always independent of the scene. In voice chat, use a remote portrait.
   function modeFor(id,node){
     if(node.dm)return "dm";
     if(node.theme==="racing")return "remote";
-    const outfit=outfitFor(id,node),theme=node.theme;
-    // Actual backdrops supplied in the 14 wardrobe sets.
-    if(theme==="hallway"&&outfit==="UNI_A")return "full";
-    if(theme==="classroom"&&outfit==="UNI_B")return "full";
-    if(theme==="gym"&&outfit.startsWith("SPORT_"))return "full";
-    if(theme==="park"&&/^(SPR_A|SUM_[AB]|AUT_[AB]|WIN_[AB])$/.test(outfit))return "full";
-    if(theme==="cafe"&&outfit==="SPR_B")return "full";
-    if(theme==="bedroom"&&id!=="lastStudy"&&outfit.startsWith("PJ_"))return "full";
-    return "context";
+    if(id==="lastStudy")return "remote";
+    return "full";
   }
   function pick(id,base,current,lineIndex,reply=false){
     if(!base||!current)return null;
@@ -66,15 +89,25 @@
     const relevant=seen.at(-1)||former.at(-1);
     if(!relevant&&!(base.lines||[]).some(l=>l[0]==="y")&&!(current.lines||[]).some(l=>l[0]==="y"))return null;
     const outfit=outfitFor(id,base),mood=moodFor(id,relevant),row=expressions.indexOf(mood);
-    return {outfit,mood,row,mode:modeFor(id,base),label:outfits[outfit],url:"assets/cg-ultra/"+outfit+"-"+mood+".webp"};
+    return {outfit,mood,row,mode:modeFor(id,base),label:outfits[outfit],body:assetRoot+"body/"+outfit+".webp",face:assetRoot+"face/"+mood+".webp",background:backgroundFor(id,base)};
   }
+  // CSS background position percentages are relative to the free space.
+  // Registration: canvas 2048×3072; 640×500 overlay at (750,360).
+  const layerSize="31.25% 16.2760416667%, 100% 100%";
+  const layerPosition="53.2670454545% 13.9968895801%, center";
+  function layers(selection){return 'url("'+selection.face+'"), url("'+selection.body+'")';}
   function style(el,selection){
     if(!el||!selection)return;
-    el.style.backgroundImage='url("'+selection.url+'")';
-    el.style.backgroundPosition="center";
+    el.style.backgroundImage=layers(selection);
+    el.style.backgroundSize=layerSize;
+    el.style.backgroundPosition=layerPosition;
+    el.style.backgroundRepeat="no-repeat, no-repeat";
     el.dataset.outfit=selection.outfit;el.dataset.mood=selection.mood;
   }
   const preloaded=new Set();
-  function preload(selection){if(!selection||typeof Image==="undefined"||preloaded.has(selection.url))return;preloaded.add(selection.url);const pic=new Image();pic.decoding="async";pic.src=selection.url;}
-  window.VN_CG=Object.freeze({outfits,expressions,outfitFor,moodFor,modeFor,pick,style,preload,count:Object.keys(outfits).length*expressions.length});
+  function warm(url){if(!url||typeof Image==="undefined"||preloaded.has(url))return;preloaded.add(url);const pic=new Image();pic.decoding="async";pic.src=url;}
+  function preload(selection){if(!selection)return;warm(selection.body);warm(selection.face);}
+  function preloadFaces(){for(const mood of expressions)warm(assetRoot+"face/"+mood+".webp");}
+  function preloadScene(id,node){const key=backgroundFor(id,node);if(key)warm(assetRoot+"backgrounds/"+key+".webp");}
+  window.VN_CG=Object.freeze({outfits,expressions,backgrounds,outfitFor,moodFor,timeFor,backgroundFor,sceneArt,modeFor,pick,style,layers,layerSize,layerPosition,preload,preloadFaces,preloadScene,count:Object.keys(outfits).length*expressions.length});
 })();
