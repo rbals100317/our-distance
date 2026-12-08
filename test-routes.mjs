@@ -24,7 +24,13 @@ for(const [id,node] of Object.entries(window.VN_STORY)){
 const music=window.VN_STORY.musicChat.lines.map(l=>l[1]).join(' ');
 for(const name of ['유우리','요네즈 켄시','back number','수평선','히어로가 없는 거리','LOSER','BOW AND ARROW','베텔기우스'])if(!music.includes(name))throw Error('missing favorite: '+name);
 const f1=window.VN_STORY.carPhoto.lines.map(l=>l[1]).join(' ');
-for(const item of ['F1','스파 프랑코샹','포르쉐 911 GT3','T1','케리아'])if(!f1.includes(item))throw Error('missing preference: '+item);
+for(const item of ['F1','야스 마리나','애스턴 마틴 발키리','막스 베르스타펜','막스 진짜 광팬','T1','케리아'])if(!f1.includes(item))throw Error('missing preference: '+item);
+const liveText=Object.values(window.VN_STORY).map(node=>[
+  node.memory?.description,
+  ...node.lines.map(line=>line[1]),
+  ...(node.choices||[]).flatMap(choice=>[choice.text,...choice.replies.map(line=>line[1])]),
+].join(' ')).join('\n');
+if(/스파 프랑코샹|오 루주|911 GT3/.test(liveText))throw Error('superseded favorite in active story');
 await import('./scene-art.js');
 await import('./scene-art-extra.js');
 const html = readFileSync(new URL('./index.html', import.meta.url),'utf8');

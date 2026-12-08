@@ -1,4 +1,4 @@
-# 우리 사이의 거리 — 스토리라인 및 트리거 (DEMO 0.14)
+# 우리 사이의 거리 — 스토리라인 및 트리거 (DEMO 0.15)
 
 **메인 메시지: 남에게 진심으로 관심을 갖자.**
 
@@ -36,12 +36,12 @@
 
 ## 취향 기억 시스템
 
-윤서의 주요 취미는 F1 그랑프리 관람, LoL e스포츠 관람(T1, 최애 선수 케리아), J-POP 감상(유우리, 요네즈 켄시, back number)입니다. 최애곡은 수평선, 히어로가 없는 거리, LOSER, BOW AND ARROW, 베텔기우스입니다. 자동차 취향은 기존의 포르쉐 911 GT3와 F1 스파 프랑코샹을 유지하며, 직접 레이싱 시뮬레이션을 하는 장면은 경기 관람으로 변경되었습니다.
+윤서의 주요 취미는 F1 그랑프리 관람, LoL e스포츠 관람(T1, 최애 선수 케리아), J-POP 감상(유우리, 요네즈 켄시, back number)입니다. 최애곡은 수평선, 히어로가 없는 거리, LOSER, BOW AND ARROW, 베텔기우스입니다. 최애 차는 애스턴 마틴 발키리, 최애 서킷은 야스 마리나입니다. F1에서는 막스 베르스타펜을 열렬히 응원합니다.
 
 | 취향 | 배우는 날 | 기억하는 날 | 보상 |
 |---|---|---|---|
-| 포르쉐 911 GT3 | 5일 | 89일 | 호감 +3 |
-| 스파 프랑코샹 | 5일 | 45일 | 호감 +2 |
+| 애스턴 마틴 발키리 | 5일 | 89일 | 호감 +3 |
+| 야스 마리나 | 5일 | 45일 | 호감 +2 |
 | 복숭아 아이스티 | 17일 | 35일 | 호감 +2 |
 | 수평선의 마지막 부분 | 22일 | 96일 | 호감 +2 |
 | T1 케리아의 플레이 스타일 | 1일 또는 5일 | 239일 | 호감 +2, 신뢰 +1 |
@@ -316,7 +316,7 @@
 | `morningRoutine` | 1. 오늘은 같이 교실까지 가자. | 친밀+1 | — | — | `carPhoto` |
 | `morningRoutine` | 2. 아침에 어떤 걸 할 때 기분이 좋아? | 신뢰+1 | — | `morningSong` | `carPhoto` |
 | `morningRoutine` | 3. 나는 오늘 준비할 게 있어서 먼저 갈게. | — | 준비도+3 | — | `carPhoto` |
-| `carPhoto` | 1. F1에서 특히 어떤 순간이 제일 재밌어? | 신뢰+2, 친밀+1 | — | `carDetail` | `school` |
+| `carPhoto` | 1. 막스 경기에서 너만의 관전 포인트가 있어? | 신뢰+2, 친밀+1 | — | `carDetail` | `school` |
 | `carPhoto` | 2. 케리아 좋아하게 된 계기도 궁금해. | 신뢰+2 | — | `carDetail` | `school` |
 | `carPhoto` | 3. 난 보는 포인트가 좀 달라도 네가 왜 좋아하는지 알겠어. | 친밀+2 | — | `differentTaste` | `school` |
 | `carPhoto` | 4. 오케이! 오늘은 좀 피곤해서 나중에 더 얘기하자. | 신뢰+1 | — | `respect` | `school` |
@@ -414,12 +414,12 @@
 | `weekendCheck` | 3. 일정이 아직 확실하지 않아. 미리 약속을 정하지 말자. | — | 컨디션+5 | — | `trackMemory` |
 | `trackMemory` | 1. 몬차 경기 하이라이트 어때? | 친밀+1 | — | `tryMonza` | `raceReplay` |
 | `trackMemory` | 2. 스즈카 그랑프리 다시보기는 어때? | 친밀+1 | — | `trySuzuka` | `raceReplay` |
-| `trackMemory` | 3. 네가 좋아하는 스파 프랑코샹 경기 볼까? | 호감+2, 친밀+2, 신뢰+1 | — | `rememberTrack` / 기억:learnedTrack | `raceReplay` |
+| `trackMemory` | 3. 네가 좋아하는 야스 마리나에서 열린 아부다비 GP 볼까? | 호감+2, 친밀+2, 신뢰+1 | — | `rememberTrack` / 기억:learnedTrack | `raceReplay` |
 | `trackMemory` | 4. 실버스톤 경기 하이라이트 어때? | 친밀+1 | — | `tryRing` | `raceReplay` |
 | `trackMemory` | 5. 오늘 네가 보고 싶은 그랑프리는 어디야? | 신뢰+2 | — | `currentPreference` | `raceReplay` |
 | `trackMemory` | 6. 난 오늘 쉬고 싶어. 다음에 같이 보자. | 신뢰+1 | — | `respect` | `raceReplay` |
-| `raceReplay` | 1. 저 장면에서 어떤 전략이 좋았다고 생각해? | 신뢰+2 | — | — | `weekend` |
-| `raceReplay` | 2. 스파 오 루주 구간 하이라이트도 다음에 같이 보자. | 호감+1 | — | `rememberTrack` / 기억:learnedTrack | `weekend` |
+| `raceReplay` | 1. 막스가 저기서 들어갈 때 뭐가 그렇게 좋았어? | 신뢰+2 | — | — | `weekend` |
+| `raceReplay` | 2. 다음엔 야스 마리나 야간 온보드도 같이 보자. | 호감+1 | — | `rememberTrack` / 기억:learnedTrack | `weekend` |
 | `raceReplay` | 3. 나도 내가 좋아하는 분야에서 그런 경험이 있었어. | 친밀+2 | — | — | `weekend` |
 | `weekend` | 1. 네가 먹고 싶은 걸로 하자. | 호감+3, 신뢰+2 | — | — | `weekendPhoto` |
 | `weekend` | 2. 처음 가보는 데 골라보자. | 친밀+3, 설렘+2 | — | `newplace` | `weekendPhoto` |
@@ -491,9 +491,9 @@
 | `classNotes` | 3. 나는 먼저 할 일이 있어서 가볼게. 필요한 건 사진 보내줄게. | — | 준비도+4 | — | `carRecall` |
 | `carRecall` | 1. 720S 같은 슈퍼카 사진은 어때? | 친밀+1 | — | `carSuggest` | `firstTermAfternoon` |
 | `carRecall` | 2. 닛산 GT-R 사진으로 해보는 건 어때? | 친밀+1 | — | `carSuggest` | `firstTermAfternoon` |
-| `carRecall` | 3. 포르쉐 911 GT3 사진 어때? | 호감+3, 신뢰+1 | — | `rememberCar` / 기억:learnedCar | `firstTermAfternoon` |
+| `carRecall` | 3. 네가 좋아하는 애스턴 마틴 발키리 사진 어때? | 호감+3, 신뢰+1 | — | `rememberCar` / 기억:learnedCar | `firstTermAfternoon` |
 | `carRecall` | 4. 너 지금 가장 마음에 드는 사진부터 골라봐. | 신뢰+2 | — | `currentPreference` | `firstTermAfternoon` |
-| `carRecall` | 5. 지난번 말한 차가 생각이 안 나. 다시 알려줄래? | 신뢰+1 | — | `honestMemory` | `firstTermAfternoon` |
+| `carRecall` | 5. 지난번에 말한 최애 차 이름이 생각 안 나. 다시 알려줄래? | 신뢰+1 | — | `honestMemory` | `firstTermAfternoon` |
 | `firstTermAfternoon` | 1. 너한테 이번 학기 기억나는 일은 뭐였어? | 신뢰+1, 친밀+1 | — | — | `lastDM` |
 | `firstTermAfternoon` | 2. 나는 우리가 학교에서 같이 웃었던 순간들이 좋았어. | 호감+1 | — | — | `lastDM` |
 | `firstTermAfternoon` | 3. 방학에는 각자 하고 싶은 걸 많이 해보자. | 신뢰+1 | 컨디션+5 | — | `lastDM` |
@@ -644,7 +644,7 @@
 | `lateTalk` | 2. 좋은 친구로 남는 게 지금은 더 편해. | 신뢰+1 | — | 관계변경:friends | `winterLetter` |
 | `lateTalk` | 3. 지금은 결정을 내리지 않고 천천히 알아가자. | 신뢰+2 | — | 관계변경:undecided | `winterLetter` |
 | `winterLetter` | 1. 처음 네가 좋아하는 경기 얘기할 때 신나던 게 기억나. | 친밀+1 | — | — | `counselorVisit` |
-| `winterLetter` | 2. 네가 911 GT3 엔진 소리 좋아한다고 설명해 준 날도 기억나. | 호감+1 | — | `rememberCar` / 기억:learnedCar | `counselorVisit` |
+| `winterLetter` | 2. 네가 발키리 엔진 소리 좋아한다고 했던 날도 기억나. | 호감+1 | — | `rememberCar` / 기억:learnedCar | `counselorVisit` |
 | `winterLetter` | 3. 같이 공부하거나 각자 할 일을 응원했던 순간들도 좋았어. | 신뢰+1 | — | `schoolReflect` | `counselorVisit` |
 | `winterLetter` | 4. 오늘은 피곤하니까 내일 더 이야기하자. | — | 컨디션+10 | — | `counselorVisit` |
 | `winterLetter` | 5. T1 경기 보다 케리아 생각났어. 네가 팀원을 챙기는 플레이가 좋다고 했잖아. | 호감+2, 신뢰+1 | — | `rememberEsports` / 기억:learnedEsports | `counselorVisit` |
