@@ -46,7 +46,8 @@
     return "neutral";
   }
   const assetRoot="assets/layered/";
-  const bodyVersion="?v=2";
+  const spriteVersion="?v=3";
+  const faceUrl=mood=>assetRoot+"face/"+mood+".webp"+spriteVersion;
   const esportsArena="lol_esports_arena-evening";
   const yasMarina="f1_yas_marina-sunset";
   const watchBackgrounds={race:esportsArena,raceB:esportsArena,friendWeekend:esportsArena,raceReplay:yasMarina};
@@ -94,7 +95,7 @@
     const relevant=seen.at(-1)||former.at(-1);
     if(!relevant&&!(base.lines||[]).some(l=>l[0]==="y")&&!(current.lines||[]).some(l=>l[0]==="y"))return null;
     const outfit=outfitFor(id,base),mood=moodFor(id,relevant),row=expressions.indexOf(mood);
-    return {outfit,mood,row,mode:modeFor(id,base),label:outfits[outfit],body:assetRoot+"body/"+outfit+".webp"+bodyVersion,face:assetRoot+"face/"+mood+".webp",background:backgroundFor(id,base)};
+    return {outfit,mood,row,mode:modeFor(id,base),label:outfits[outfit],body:assetRoot+"body/"+outfit+".webp"+spriteVersion,face:faceUrl(mood),background:backgroundFor(id,base)};
   }
   // CSS background position percentages are relative to the free space.
   // Registration: canvas 2048×3072; 640×500 overlay at (750,360).
@@ -112,7 +113,7 @@
   const preloaded=new Set();
   function warm(url){if(!url||typeof Image==="undefined"||preloaded.has(url))return;preloaded.add(url);const pic=new Image();pic.decoding="async";pic.src=url;}
   function preload(selection){if(!selection)return;warm(selection.body);warm(selection.face);}
-  function preloadFaces(){for(const mood of expressions)warm(assetRoot+"face/"+mood+".webp");}
+  function preloadFaces(){for(const mood of expressions)warm(faceUrl(mood));}
   function preloadScene(id,node){const key=backgroundFor(id,node);if(key)warm(assetRoot+"backgrounds/"+key+".webp");}
   window.VN_CG=Object.freeze({outfits,expressions,backgrounds,outfitFor,moodFor,timeFor,backgroundFor,sceneArt,modeFor,pick,style,layers,layerSize,layerPosition,preload,preloadFaces,preloadScene,count:Object.keys(outfits).length*expressions.length});
 })();

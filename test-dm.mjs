@@ -46,7 +46,7 @@ assert.equal(get('textbox').classList.contains('hidden'),false);
 assert.ok(get('app').classList.contains('cg-remote'),'watching esports remotely must use a separate character illustration');
 assert.match(get('cgCaption').textContent,/음성 채팅/);
 assert.match(get('scene').style.backgroundImage,/lol_esports_arena-evening\.webp/);
-assert.match(get('cgFrame').style.backgroundImage,/face\/neutral\.webp.*body\/PJ_A\.webp\?v=2/);
+assert.match(get('cgFrame').style.backgroundImage,/face\/neutral\.webp\?v=3.*body\/PJ_A\.webp\?v=3/);
 get('dmBtn').onclick();
 assert.match(get('panel').innerHTML,/DM 기록/);
 assert.match(get('panel').innerHTML,/좋아\. 뭐 할까/);

@@ -25,7 +25,10 @@ for(const [id,node] of Object.entries(story)){
   for(let i=0;i<node.lines.length;i++){
     const cg=api.pick(id,node,node,i);
     if(cg){assert.ok(api.outfits[cg.outfit]&&api.expressions[cg.row]===cg.mood);
-      assert.ok(assets.includes(cg.body.split('?')[0]));assert.ok(assets.includes(cg.face));
+      for(const url of [cg.body,cg.face]){
+        const [path,version]=url.split('?');
+        assert.ok(assets.includes(path));assert.equal(version,'v=3');
+      }
       assert.ok(['full','remote','dm'].includes(cg.mode));if(node.dm)assert.equal(cg.mode,'dm');else if(node.theme==='watch')assert.equal(cg.mode,'remote');
       const el={style:{},dataset:{}};api.style(el,cg);assert.equal(el.style.backgroundImage,api.layers(cg));assert.equal(el.style.backgroundPosition,api.layerPosition);assert.equal(el.style.backgroundSize,api.layerSize);
       assert.equal(el.dataset.outfit,cg.outfit);assert.equal(el.dataset.mood,cg.mood);}
