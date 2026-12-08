@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {existsSync,statSync,readFileSync} from 'node:fs';
 globalThis.window={};
-for(const f of ['scene-art.js','scene-art-extra.js','story-data.js','story-extra.js','dialogue-rewrite.js','choice-depth.js','school-system.js','graduation-story.js','life-expansion.js','dialogue-polish.js','hobby-rewrite.js','character-cg.js'])await import('./'+f);
+for(const f of ['scene-art.js','scene-art-extra.js','story-data.js','story-extra.js','dialogue-rewrite.js','choice-depth.js','school-system.js','graduation-story.js','life-expansion.js','dialogue-polish.js','hobby-rewrite.js','story-followups.js','character-cg.js'])await import('./'+f);
 const api=window.VN_CG,story=window.VN_STORY;
 const manifest=JSON.parse(readFileSync(new URL('./assets/layered/manifest.json',import.meta.url),'utf8'));
 const seenOutfits=new Set(),seenMoods=new Set(),seenBackgrounds=new Set();

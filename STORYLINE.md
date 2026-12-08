@@ -1,4 +1,4 @@
-# 우리 사이의 거리 — 스토리라인 및 트리거 (DEMO 0.20)
+# 우리 사이의 거리 — 스토리라인 및 트리거 (DEMO 0.21)
 
 **메인 메시지: 남에게 진심으로 관심을 갖자.**
 
@@ -16,6 +16,17 @@
 | DAY 196–233 | 체험학습, 진로 상담, 주말, 관계 재확인 | 각자의 미래와 서로의 선택 |
 | DAY 254–276 | 마지막 시험, 최종 내신 | 노력과 성장의 확인 |
 | DAY 290–340 | 졸업앨범, 진로, 마지막 연락, 졸업식 | 6개 결말 중 하나 |
+
+## 선택으로 열리는 후속 장면
+
+| 장면 | 들어가는 조건 | 이후에 열리는 선택지 |
+|---|---|---|
+| DAY 23 · 서로의 노래 | DAY 22 플레이리스트 대화에서 PC에게 특별한 곡을 보내기로 한다. | 버스에서 겪은 일을 털어놓으면 DAY 239에 그날을 떠올리는 답장이 열린다. |
+| DAY 32 · 첫 오답 정리 | 중간고사 결과를 받은 뒤 아까웠던 문제 하나를 함께 살펴보자고 한다. | 서로의 실수 방지 요령을 알려 주기로 하면 DAY 72에 부호 확인을 상기시키는 선택지가 열린다. 시험 준비도 +5, 컨디션 +1, 신뢰 +1. |
+| DAY 71 · 약속을 바꾸는 법 | DAY 68 화해 대화 또는 DAY 70 윤서에게 시간을 준 뒤의 DM에서, 일정이 바뀔 때 어떻게 알릴지 묻는다. | 먼저 한 줄을 보내기로 합의하면 DAY 220에 그 방법을 주말 약속에 써 볼 수 있다. |
+| DAY 154 · 응원석 사진 | DAY 153 체육대회 사진에서 물을 챙겨 준 친구를 알아보고 고맙다고 전하자고 한다. | 직접 인사하거나 허락을 받고 사진을 보내기로 하면 DAY 239에 그날을 떠올리는 답장이 열린다. |
+| DAY 173 · 발표 자료 다시 보기 | DAY 166 의견 조율에서 윤서가 남기고 싶은 문장을 묻고, DAY 172 발표가 끝난 뒤 그 부분을 다시 보자고 한다. | 빠진 문장을 팀 자료에 남기거나 고른 이유를 들어 주면 DAY 218에 그 경험을 진로 탐색과 연결할 수 있다. |
+| DAY 294 · 졸업앨범 문장 | DAY 71 연락 방법을 합의하고 DAY 220에도 실천한 뒤, DAY 290에 그 이야기를 앨범에 써도 되는지 묻는다. | 두 사람만 간직할 이야기와 공개할 이야기를 나누면 DAY 339에 가족 사진 일정부터 챙겨 주는 DM이 열린다. |
 
 ## 콘서트 티켓팅
 
@@ -726,3 +737,36 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 ## 창작 방향
 
 상대에게 진심 어린 관심을 갖되, 상대와 자신의 선택과 시간을 존중하는 이야기입니다. 모든 대사와 취향은 창작 설정입니다.
+
+## v0.21 추가 선택지
+
+| 장면 | 선택지 | 변화 | 필요 조건 | 기록되는 플래그 | 다음 장면 |
+|---|---|---|---|---|---|
+| `repair` | 6. 다음에 일정이 애매할 때 어떻게 먼저 알려 줄지 같이 정하고 싶어. | 신뢰+1 | — | — | `checkInAgreement` |
+| `space` | 6. 다음 약속 날짜보다, 둘 중 누가 못 갈 때 어떻게 연락할지 먼저 정할래? | 신뢰+1 | — | — | `checkInAgreement` |
+| `musicChat` | 5. 나한테도 특별한 곡이 있어. 내일 왜 좋아하는지 한 줄 써서 보내도 돼? | 친밀+1 | — | — | `playlistExchange` |
+| `musicChat` | 6. 오늘은 새 곡을 더 고르기보다 네가 고른 한 곡만 끝까지 듣고 싶어. | 신뢰+1, 친밀+1 | — | — | `clubNotice` |
+| `examReviewOne` | 4. 성적표 말고, 아깝다고 한 문제 하나만 같이 볼래? | 신뢰+1 | — | — | `examDebrief` |
+| `examReviewOne` | 5. 오늘은 시험지 덮고 쉬자. 내일 다시 봐도 되잖아. | 친밀+1, 컨디션+5 | — | — | `afterSchool` |
+| `semesterPrep` | 5. 시험 앞두고 한 가지만. 윤서야, 마지막 줄에 부호 확인하기. | 신뢰+1, 준비도+5, 컨디션+1 | `studyChecklist` | — | `semesterExam` |
+| `projectConflict` | 5. 시간은 내가 재 볼게. 네가 꼭 남기고 싶은 문장부터 골라 줄래? | 신뢰+1, 친밀+1 | — | `outlinedTogether` | `projectSubmit` |
+| `weekendPlan` | 6. 아직 일정이 확실하지 않으면 토요일에 한 줄씩 보내자. 그때 맞으면 보자. | 신뢰+2, 친밀+1 | `agreedCheckIn` | `keptCheckIn` | `openWeekend` |
+| `gradPrep` | 4. 우리 일정 바뀔 때 한 줄씩 먼저 보내던 얘기를 앨범에 써도 될까? | 신뢰+1 | `agreedCheckIn` 및 `keptCheckIn` | — | `albumDraft` |
+| `graduationDM` | 5. 내일 사진 찍기 전에 한 줄 보낼게. 가족 사진 끝나면 답 줘. | 신뢰+1, 친밀+1 | `albumConsent` | — | `graduation` |
+| `sportsMoment` | 4. 이 사진에 물 챙겨 주던 애가 있어. 내일 같이 찾아서 고맙다고 하자. | 친밀+1 | — | — | `sportsThanks` |
+| `projectAfter` | 4. 발표용으로 같이 줄였던 자료, 빠진 부분을 나중에 다시 볼래? | 신뢰+1 | `outlinedTogether` | — | `projectRetrospective` |
+| `careerFollow` | 4. 발표 자료에서 남기고 싶었던 문장 있잖아. 그때 뭐가 제일 재밌었는지도 적어 볼까? | 신뢰+1, 친밀+1 | `projectNote` | — | `weekendPlan` |
+| `winterLetter` | 7. 너랑 노래 듣고 버스에서 있었던 날을 얘기했던 게 기억나. | 신뢰+2, 친밀+1 | `sharedSongStory` | — | `counselorVisit` |
+| `winterLetter` | 8. 사진 보고 물 챙겨 준 친구를 같이 찾아갔던 날. 나는 그런 게 이상하게 오래 남아. | 신뢰+1, 친밀+2 | `thankedSupport` | — | `counselorVisit` |
+| `playlistExchange` | 1. 그날 집에 들어가기 싫어서 한 정거장 일찍 내렸어. | 신뢰+2, 친밀+1 | — | `sharedSongStory` | `clubNotice` |
+| `playlistExchange` | 2. 오늘은 곡까지만. 대신 네가 어떤 날에 수평선을 듣는지 궁금해. | 신뢰+1, 친밀+2 | — | — | `clubNotice` |
+| `examDebrief` | 1. 시험 전날에 서로 하나씩만 알려 주자. 내 건 넘긴 문제 표시하기. | 신뢰+2, 준비도+4, 컨디션-2 | — | `studyChecklist` | `afterSchool` |
+| `examDebrief` | 2. 알림은 따로 안 맞추고, 오늘 정리한 것만 챙겨 갈래. | 친밀+1 | — | — | `afterSchool` |
+| `checkInAgreement` | 1. 늦어질 것 같으면 한 줄만 보내 줘. 나도 답 기다리며 계속 비워 두지는 않을게. | 신뢰+2, 친밀+1 | — | `agreedCheckIn` | `semesterPrep` |
+| `checkInAgreement` | 2. 별도로 약속을 더 만들기보단, 다음에 우리 둘 다 여유 있을 때 보자. | 친밀+2 | — | — | `semesterPrep` |
+| `sportsThanks` | 1. 복도에서 만나면 네가 뭘 봤는지 직접 말해 주자. | 신뢰+1, 친밀+1 | — | `thankedSupport` | `projectStart` |
+| `sportsThanks` | 2. 먼저 물어보고, 괜찮다고 하면 사진도 보내 주자. | 신뢰+2 | — | `thankedSupport` | `projectStart` |
+| `projectRetrospective` | 1. 빠진 문장은 한 줄로 줄여서 팀 자료에 따로 남겨 둘까? | 신뢰+2 | — | `projectNote` | `secondPrep` |
+| `projectRetrospective` | 2. 발표는 끝났으니까 오늘은 네가 왜 그 줄을 골랐는지만 듣고 싶어. | 친밀+2 | — | `projectNote` | `secondPrep` |
+| `albumDraft` | 1. 그럼 고마웠던 한 줄만 쓰고, 자세한 얘기는 이 종이에 남기자. | 신뢰+2, 친밀+1 | — | `albumConsent` | `albumMessages` |
+| `albumDraft` | 2. 종이는 네가 가져가. 앨범에는 졸업식 날 같이 사진 찍자는 말만 남기자. | 신뢰+1, 친밀+2 | — | `albumConsent` | `albumMessages` |

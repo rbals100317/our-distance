@@ -25,6 +25,15 @@ const music=window.VN_STORY.musicChat.lines.map(l=>l[1]).join(' ');
 for(const name of ['유우리','요네즈 켄시','back number','수평선','히어로가 없는 거리','LOSER','BOW AND ARROW','베텔기우스'])if(!music.includes(name))throw Error('missing favorite: '+name);
 const f1=window.VN_STORY.carPhoto.lines.map(l=>l[1]).join(' ');
 for(const item of ['F1','야스 마리나','애스턴 마틴 발키리','막스 베르스타펜','막스 진짜 광팬'])if(!f1.includes(item))throw Error('missing preference: '+item);
+const beforeFollowups=structuredClone(window.VN_STORY);
+await import('./story-followups.js');
+for(const [id,previous] of Object.entries(beforeFollowups)){
+  const current=window.VN_STORY[id];
+  const originalChoices=Array.isArray(current.choices)?current.choices.slice(0,previous.choices.length):current.choices;
+  if(JSON.stringify({...current,choices:originalChoices})!==JSON.stringify(previous)){
+    throw Error('existing scene or saved reply index changed: '+id);
+  }
+}
 const liveText=Object.values(window.VN_STORY).map(node=>[
   node.loc,node.memory?.title,node.memory?.description,
   ...node.lines.map(line=>line[1]),
@@ -39,6 +48,20 @@ const cut = script.indexOf('$("newGame").onclick');
 const prefix = script.slice(0,cut).replace(/^\s*\(\(\)=>\{/, '');
 const make = new Function(prefix + '\nreturn {story,endings,endingKey,allowedChoices,setState(s){state=s}};');
 const {story,endings,endingKey,allowedChoices,setState} = make();
+const lockedOptions=[
+  ['semesterPrep','마지막 줄에 부호 확인하기',['studyChecklist']],
+  ['weekendPlan','keptCheckIn',['agreedCheckIn']],
+  ['projectAfter','projectRetrospective',['outlinedTogether']],
+  ['careerFollow','그때 뭐가 제일 재밌었는지',['projectNote']],
+  ['winterLetter','버스에서 있었던 날',['sharedSongStory']],
+  ['winterLetter','물 챙겨 준 친구',['thankedSupport']],
+  ['gradPrep','albumDraft',['agreedCheckIn','keptCheckIn']],
+  ['graduationDM','가족 사진 끝나면',['albumConsent']],
+];
+for(const [id,marker,flags] of lockedOptions){
+  const contains=given=>allowedChoices(story[id],given).some(c=>c.flag===marker||c.next===marker||c.text.includes(marker));
+  if(!contains(flags)||flags.some(flag=>contains(flags.filter(f=>f!==flag))))throw Error('incorrect unlock requirements: '+id+' '+marker);
+}
 if(Object.values(endings).some(ending=>/T1|케리아|e스포츠/.test(ending.text)))throw Error('superseded hobby in ending');
 for(const id of ['race','carPhoto','friendWeekend'])if(!story[id].learns.includes('learnedConcert'))throw Error('missing concert memory: '+id);
 let authoredLines=0,choiceReplies=0,choices=0,dmScenes=0;
@@ -55,9 +78,10 @@ const school=window.VN_SCHOOL;
 let seed=0xA73BD9;
 function rand(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 function play(strategy){
-  let key='prologue';const state={scores:{...base},flags:[],school:school.create(),relationship:'undecided'};
+  let key='prologue',day=1;const state={scores:{...base},flags:[],school:school.create(),relationship:'undecided'};
   for(let depth=0;depth<150;depth++){
-    const node=story[key];if(!node)throw new Error('missing '+key);visited.add(key);school.enter(state,node,key);
+    const node=story[key];if(!node)throw new Error('missing '+key);if(node.day<day)throw new Error('story went backward: '+key);
+    day=node.day;visited.add(key);school.enter(state,node,key);
     state.flags=[...new Set([...state.flags,...(node.learns||[])])];
     if(node.ending){if(node.day!==340||state.school.exams.length!==4||state.school.sports.length!==1)throw new Error('graduation without school events');setState(state);const result=endingKey();counts[result]=(counts[result]||0)+1;return result;}
     if(!node.choices){key=node.next;continue;}

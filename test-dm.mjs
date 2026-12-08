@@ -13,7 +13,7 @@ class Element {
 const elements=new Map();const get=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id)};
 const storage=new Map([['distance-settings-v01',JSON.stringify({character:'김윤서',player:'나',speed:'instant'})]]);
 const ctx=vm.createContext({window:{},document:{getElementById:get,createElement:()=>new Element(),addEventListener(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout,clearTimeout,console});
-for(const f of ['scene-art.js','scene-art-extra.js','character-cg.js','story-data.js','story-extra.js','dialogue-rewrite.js','choice-depth.js','school-system.js','graduation-story.js','life-expansion.js','dialogue-polish.js','hobby-rewrite.js'])vm.runInContext(readFileSync(new URL(f,import.meta.url),'utf8'),ctx,{filename:f});
+for(const f of ['scene-art.js','scene-art-extra.js','character-cg.js','story-data.js','story-extra.js','dialogue-rewrite.js','choice-depth.js','school-system.js','graduation-story.js','life-expansion.js','dialogue-polish.js','hobby-rewrite.js','story-followups.js'])vm.runInContext(readFileSync(new URL(f,import.meta.url),'utf8'),ctx,{filename:f});
 const html=readFileSync(new URL('index.html',import.meta.url),'utf8');
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx,{filename:'index.html'});
 const checkpoint=()=>JSON.parse(storage.get('distance-v01')).auto;
@@ -150,6 +150,23 @@ assert.match(get('dmFeed').innerHTML,/발키리가 내 최애인 거 기억했�
 loadAt('musicChat');
 assert.ok(checkpoint().flags.includes('learnedMusic'));
 assert.ok(checkpoint().flags.includes('learnedArtists'));
+const chooseText=(box,text)=>{
+  const index=get(box).children.findIndex(c=>c.innerHTML.includes(text));
+  assert.ok(index>=0,'choice missing: '+text);
+  click(box,index);
+};
+chooseText('dmActions','왜 좋아하는지 한 줄');
+assert.equal(checkpoint().reply.next,'playlistExchange');
+get('continueGame').onclick();
+click('dmActions');
+assert.equal(checkpoint().node,'playlistExchange');
+for(let i=1;i<ctx.window.VN_STORY.playlistExchange.lines.length;i++)click('dmActions');
+chooseText('dmActions','한 정거장 일찍');
+assert.ok(checkpoint().flags.includes('sharedSongStory'));
+assert.equal(checkpoint().reply.next,'clubNotice');
+loadAt('winterLetter',['sharedSongStory']);
+chooseText('dmActions','버스에서 있었던 날');
+assert.match(get('dmFeed').innerHTML,/나도 창밖을 보게/);
 loadAt('winterLetter',['learnedConcert','learnedArtists']);
 const concertIndex=get('dmActions').children.findIndex(c=>c.innerHTML.includes('통로부터 볼까'));
 const songsIndex=get('dmActions').children.findIndex(c=>c.innerHTML.includes('J-POP 다섯 곡'));
