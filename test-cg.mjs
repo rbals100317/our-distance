@@ -38,7 +38,8 @@ assert.equal(api.count,98);assert.equal(seenOutfits.size,14);assert.equal(seenMo
 assert.equal(api.backgroundFor('school',story.school),'school_classroom-day');
 assert.equal(api.backgroundFor('library',story.library),'school_classroom-sunset');
 assert.equal(api.backgroundFor('firstTermAfternoon',story.firstTermAfternoon),'school_rooftop-sunset');
-for(const id of ['race','raceB','friendWeekend'])assert.equal(api.backgroundFor(id,story[id]),'lol_esports_arena-evening');
+for(const id of ['race','raceB'])assert.equal(api.backgroundFor(id,story[id]),'study_room-evening');
+assert.equal(api.backgroundFor('friendWeekend',story.friendWeekend),'home_living-evening');
 assert.equal(api.backgroundFor('raceReplay',story.raceReplay),'f1_yas_marina-sunset');
 assert.equal(api.backgroundFor('sportsDay',story.sportsDay),'school_sportsfield-day');
 assert.equal(api.backgroundFor('graduationPhoto',story.graduationPhoto),'school_courtyard-day');

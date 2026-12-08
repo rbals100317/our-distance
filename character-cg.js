@@ -50,7 +50,7 @@
   const faceUrl=mood=>assetRoot+"face/"+mood+".webp"+spriteVersion;
   const esportsArena="lol_esports_arena-evening";
   const yasMarina="f1_yas_marina-sunset";
-  const watchBackgrounds={race:esportsArena,raceB:esportsArena,friendWeekend:esportsArena,raceReplay:yasMarina};
+  const watchBackgrounds={friendWeekend:"home_living-evening",raceReplay:yasMarina};
   const backgrounds=["school_classroom-day","school_classroom-sunset","school_corridor-day","school_courtyard-day","school_courtyard-sunset","school_gate-day","school_gym-day","school_library-day","school_rooftop-day","school_rooftop-sunset","school_sportsfield-day","residential_street-day","residential_street-night","cafe-day","park_spring-day","park_autumn-day","park_winter-day","home_living-evening","study_room-evening",esportsArena,yasMarina];
   function timeFor(id,node){
     const loc=node.loc||"";
