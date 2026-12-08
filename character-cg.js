@@ -1,11 +1,21 @@
-/* Layered VN art: 14 bodies, 7 registered face overlays, 19 background illustrations. */
+/* Layered VN art: 14 bodies, 7 registered face overlays, 21 background illustrations. */
 (()=>{
   const expressions=["neutral","happy","shy","sad","angry","interested","sulking"];
   const outfits={
-    SPR_A:"봄 · 가디건",SPR_B:"봄 · 후드 일상복",SUM_A:"여름 · 티셔츠",SUM_B:"여름 · 블라우스",
-    AUT_A:"가을 · 니트",AUT_B:"가을 · 캐주얼",WIN_A:"겨울 · 패딩",WIN_B:"겨울 · 코트",
-    UNI_A:"동복 교복",UNI_B:"하복 교복",SPORT_A:"운동복 · 후드",SPORT_B:"운동복 · 트레이닝",
-    PJ_A:"집 · 편안한 잠옷",PJ_B:"밤 · 잠옷"
+    SPR_A:"봄 A · 블랙 리본 가디건",
+    SPR_B:"봄 B · 레몬 윈드브레이커",
+    SUM_A:"여름 A · 블루 스트라이프 셔츠",
+    SUM_B:"여름 B · 그래픽 크롭 집업",
+    AUT_A:"가을 A · 코발트 바시티 재킷",
+    AUT_B:"가을 B · 워싱 블루 크롭 후드집업",
+    WIN_A:"겨울 A · 아이스 블루 롱패딩",
+    WIN_B:"겨울 B · 라벤더 후드 롱코트",
+    UNI_A:"교복 A · 가디건 동복",
+    UNI_B:"교복 B · 세일러 하복",
+    SPORT_A:"운동복 A · 라일락 트랙 세트",
+    SPORT_B:"운동복 B · 블루 럭비 트레이닝",
+    PJ_A:"잠옷 A · 핑크 체크 파자마",
+    PJ_B:"잠옷 B · 하늘색 홈웨어"
   };
   const night=new Set(["dmNight","space","lastDM","winterLetter","graduationDM","lastStudy"]);
   const home=new Set(["prologue","carPhoto","afterCafe","musicChat","rainFollow","thought","conflict","postExamMessage","carRecall","careerDM","weekendPlan","breakDM","weekendCheck","sportsAfter","graduationDM","examRest","vacation","ownWeekend","photoRecall"]);
@@ -46,7 +56,7 @@
     return "neutral";
   }
   const assetRoot="assets/layered/";
-  const spriteVersion="?v=3";
+  const spriteVersion="?v=10";
   const faceUrl=mood=>assetRoot+"face/"+mood+".webp"+spriteVersion;
   const esportsArena="lol_esports_arena-evening";
   const yasMarina="f1_yas_marina-sunset";

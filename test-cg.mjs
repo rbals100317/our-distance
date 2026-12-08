@@ -13,6 +13,7 @@ for(const mood of api.expressions)add('assets/layered/face/'+mood+'.webp');
 for(const bg of api.backgrounds)add('assets/layered/backgrounds/'+bg+'.webp');
 assert.equal(assets.length,42);
 assert.equal(Object.keys(manifest.outfits).length,14);assert.equal(Object.keys(manifest.emotions).length,7);
+assert.deepEqual(api.outfits,manifest.outfits);
 assert.deepEqual([...api.backgrounds].sort(),Object.keys(manifest.backgrounds).sort());
 for(const [id,node] of Object.entries(story)){
   seenOutfits.add(api.outfitFor(id,node));scenes++;
@@ -27,7 +28,7 @@ for(const [id,node] of Object.entries(story)){
     if(cg){assert.ok(api.outfits[cg.outfit]&&api.expressions[cg.row]===cg.mood);
       for(const url of [cg.body,cg.face]){
         const [path,version]=url.split('?');
-        assert.ok(assets.includes(path));assert.equal(version,'v=3');
+        assert.ok(assets.includes(path));assert.equal(version,'v=10');
       }
       assert.ok(['full','remote','dm'].includes(cg.mode));if(node.dm)assert.equal(cg.mode,'dm');else if(node.theme==='watch')assert.equal(cg.mode,'remote');
       const el={style:{},dataset:{}};api.style(el,cg);assert.equal(el.style.backgroundImage,api.layers(cg));assert.equal(el.style.backgroundPosition,api.layerPosition);assert.equal(el.style.backgroundSize,api.layerSize);

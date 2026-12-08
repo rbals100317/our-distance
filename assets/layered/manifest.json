@@ -2,9 +2,20 @@
   "version": 1,
   "character": "Kim Yunseo",
   "format": "webp",
-  "spriteCanvas": { "width": 2048, "height": 3072 },
-  "faceOverlay": { "x": 750, "y": 360, "width": 640, "height": 500 },
-  "backgroundCanvas": { "width": 3344, "height": 1882 },
+  "spriteCanvas": {
+    "width": 2048,
+    "height": 3072
+  },
+  "faceOverlay": {
+    "x": 750,
+    "y": 360,
+    "width": 640,
+    "height": 500
+  },
+  "backgroundCanvas": {
+    "width": 3344,
+    "height": 1882
+  },
   "paths": {
     "body": "body/{outfit}.webp",
     "face": "face/{emotion}.webp",
@@ -12,20 +23,20 @@
     "background": "backgrounds/{scene}.webp"
   },
   "outfits": {
-    "SPR_A": "봄 A · 분홍 가디건",
-    "SPR_B": "봄 B · 회색 후드집업",
-    "SUM_A": "여름 A · 티셔츠와 데님",
-    "SUM_B": "여름 B · 하늘색 블라우스",
-    "AUT_A": "가을 A · 니트와 체크스커트",
-    "AUT_B": "가을 B · 네이비 맨투맨",
-    "WIN_A": "겨울 A · 검정 패딩",
-    "WIN_B": "겨울 B · 베이지 코트",
-    "UNI_A": "교복 A · 동복",
-    "UNI_B": "교복 B · 하복",
-    "SPORT_A": "운동복 A · 회색 트레이닝복",
-    "SPORT_B": "운동복 B · 네이비 체육복",
-    "PJ_A": "잠옷 A · 분홍 스트라이프",
-    "PJ_B": "잠옷 B · 파란 체크 홈웨어"
+    "SPR_A": "봄 A · 블랙 리본 가디건",
+    "SPR_B": "봄 B · 레몬 윈드브레이커",
+    "SUM_A": "여름 A · 블루 스트라이프 셔츠",
+    "SUM_B": "여름 B · 그래픽 크롭 집업",
+    "AUT_A": "가을 A · 코발트 바시티 재킷",
+    "AUT_B": "가을 B · 워싱 블루 크롭 후드집업",
+    "WIN_A": "겨울 A · 아이스 블루 롱패딩",
+    "WIN_B": "겨울 B · 라벤더 후드 롱코트",
+    "UNI_A": "교복 A · 가디건 동복",
+    "UNI_B": "교복 B · 세일러 하복",
+    "SPORT_A": "운동복 A · 라일락 트랙 세트",
+    "SPORT_B": "운동복 B · 블루 럭비 트레이닝",
+    "PJ_A": "잠옷 A · 핑크 체크 파자마",
+    "PJ_B": "잠옷 B · 하늘색 홈웨어"
   },
   "emotions": {
     "neutral": "기본",
