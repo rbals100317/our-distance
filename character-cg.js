@@ -46,7 +46,11 @@
     return "neutral";
   }
   const assetRoot="assets/layered/";
-  const backgrounds=["school_classroom-day","school_classroom-sunset","school_corridor-day","school_courtyard-day","school_courtyard-sunset","school_gate-day","school_gym-day","school_library-day","school_rooftop-day","school_rooftop-sunset","school_sportsfield-day","residential_street-day","residential_street-night","cafe-day","park_spring-day","park_autumn-day","park_winter-day","home_living-evening","study_room-evening"];
+  const bodyVersion="?v=2";
+  const esportsArena="lol_esports_arena-evening";
+  const yasMarina="f1_yas_marina-sunset";
+  const watchBackgrounds={race:esportsArena,raceB:esportsArena,friendWeekend:esportsArena,raceReplay:yasMarina};
+  const backgrounds=["school_classroom-day","school_classroom-sunset","school_corridor-day","school_courtyard-day","school_courtyard-sunset","school_gate-day","school_gym-day","school_library-day","school_rooftop-day","school_rooftop-sunset","school_sportsfield-day","residential_street-day","residential_street-night","cafe-day","park_spring-day","park_autumn-day","park_winter-day","home_living-evening","study_room-evening",esportsArena,yasMarina];
   function timeFor(id,node){
     const loc=node.loc||"";
     if(night.has(id)||/늦은 밤|전날 밤|밤|취침/.test(loc))return "night";
@@ -60,7 +64,7 @@
     if(id==="gradEnd")return "school_courtyard-sunset";
     if(id==="graduationPhoto")return "school_courtyard-day";
     if(id==="lastStudy"||id==="examRest"||id==="ownWeekend"||id==="vacation")return "study_room-evening";
-    if(theme==="watch")return id==="friendWeekend"?"home_living-evening":"study_room-evening";
+    if(theme==="watch")return watchBackgrounds[id]||"study_room-evening";
     if(node.dm||theme==="dm"||theme==="night"||theme==="bedroom")return id==="prologue"||id==="careerDM"||id==="postExamMessage"?"study_room-evening":"home_living-evening";
     if(theme==="classroom"||theme==="clubroom")return eve?"school_classroom-sunset":"school_classroom-day";
     if(theme==="hallway")return "school_corridor-day";
@@ -90,7 +94,7 @@
     const relevant=seen.at(-1)||former.at(-1);
     if(!relevant&&!(base.lines||[]).some(l=>l[0]==="y")&&!(current.lines||[]).some(l=>l[0]==="y"))return null;
     const outfit=outfitFor(id,base),mood=moodFor(id,relevant),row=expressions.indexOf(mood);
-    return {outfit,mood,row,mode:modeFor(id,base),label:outfits[outfit],body:assetRoot+"body/"+outfit+".webp",face:assetRoot+"face/"+mood+".webp",background:backgroundFor(id,base)};
+    return {outfit,mood,row,mode:modeFor(id,base),label:outfits[outfit],body:assetRoot+"body/"+outfit+".webp"+bodyVersion,face:assetRoot+"face/"+mood+".webp",background:backgroundFor(id,base)};
   }
   // CSS background position percentages are relative to the free space.
   // Registration: canvas 2048×3072; 640×500 overlay at (750,360).
