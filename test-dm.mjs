@@ -13,7 +13,7 @@ class Element {
 const elements=new Map();const get=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id)};
 const storage=new Map([['distance-settings-v01',JSON.stringify({character:'김윤서',player:'나',speed:'instant'})]]);
 const ctx=vm.createContext({window:{},document:{getElementById:get,createElement:()=>new Element(),addEventListener(){}},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},setTimeout,clearTimeout,console});
-for(const f of ['scene-art.js','scene-art-extra.js','character-cg.js','story-data.js','story-extra.js','dialogue-rewrite.js','choice-depth.js','school-system.js','graduation-story.js','life-expansion.js','dialogue-polish.js','hobby-rewrite.js','story-followups.js'])vm.runInContext(readFileSync(new URL(f,import.meta.url),'utf8'),ctx,{filename:f});
+for(const f of ['scene-art.js','scene-art-extra.js','character-cg.js','story-data.js','story-extra.js','dialogue-rewrite.js','choice-depth.js','school-system.js','graduation-story.js','life-expansion.js','dialogue-polish.js','hobby-rewrite.js','story-followups.js','choice-polish.js'])vm.runInContext(readFileSync(new URL(f,import.meta.url),'utf8'),ctx,{filename:f});
 const html=readFileSync(new URL('index.html',import.meta.url),'utf8');
 vm.runInContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],ctx,{filename:'index.html'});
 const checkpoint=()=>JSON.parse(storage.get('distance-v01')).auto;
@@ -33,7 +33,7 @@ for(let i=0;i<11;i++)click('dmActions');
 assert.match(get('dmFeed').innerHTML,/유우리 콘서트 예매/);
 assert.equal(get('dmActions').children.length,5);
 click('dmActions',0);
-assert.match(get('dmFeed').innerHTML,/좋아\. 뭐 할까/);
+assert.match(get('dmFeed').innerHTML,/예매 시작할 때 전화해/);
 assert.match(get('dmFeed').innerHTML,/전화하면 자리표부터 보여줄게/);
 assert.equal(checkpoint().reply.choice,0);
 const size=checkpoint().dmLog.length;
@@ -49,7 +49,7 @@ assert.match(get('scene').style.backgroundImage,/study_room-evening\.webp/);
 assert.match(get('cgFrame').style.backgroundImage,/face\/neutral\.webp\?v=10.*body\/PJ_A\.webp\?v=10/);
 get('dmBtn').onclick();
 assert.match(get('panel').innerHTML,/DM 기록/);
-assert.match(get('panel').innerHTML,/좋아\. 뭐 할까/);
+assert.match(get('panel').innerHTML,/예매 시작할 때 전화해/);
 assert.doesNotMatch(get('panel').innerHTML,/풀다 만 문제집/);
 const loadAt=(node,flags=[],line=ctx.window.VN_STORY[node].lines.length-1,dmLog=[])=>{
   const data=JSON.parse(storage.get('distance-v01'));
@@ -236,10 +236,38 @@ loadAt('nextday',[],1);
 assert.match(get('dialogue').textContent,/민재/);
 loadAt('nextday',[],2);
 assert.equal(get('speaker').textContent,'민재');
+const rain = get('rainEffect');
+let rainFrame = null;
+let strokes = 0;
+const motion = {matches:false, addEventListener(_, callback){this.change=callback}};
+const rainContext = {
+  clearRect(){}, beginPath(){}, moveTo(){}, lineTo(){}, setTransform(){},
+  stroke(){strokes++},
+};
+Object.assign(rain,{clientWidth:960,clientHeight:540,getContext:()=>rainContext});
+Object.assign(ctx.window,{matchMedia:()=>motion,addEventListener(){}});
+Object.assign(ctx,{
+  requestAnimationFrame:callback=>(callback.name==='tick'&&(rainFrame=callback),1),
+  cancelAnimationFrame:()=>{rainFrame=null},
+  performance:{now:()=>0},
+});
+vm.runInContext(readFileSync(new URL('rain-effect.js',import.meta.url),'utf8'),ctx,{filename:'rain-effect.js'});
 loadAt('rain',[],2);
 assert.ok(get('app').classList.contains('cg-full'));
 assert.match(get('scene').style.backgroundImage,/residential_street-day/);
 assert.ok(!get('app').classList.contains('cg-remote'));
+assert.ok(rainFrame && strokes>0 && !rain.classList.contains('hidden'));
+const beforeFrame=strokes;
+rainFrame(34);
+assert.ok(strokes>beforeFrame);
+motion.matches=true;
+motion.change();
+assert.equal(rainFrame,null,'reduced motion should keep the rain static');
+loadAt('rainB',[],1);
+assert.ok(!rain.classList.contains('hidden'),'the rain continues under the umbrella');
+loadAt('rainFollow',[],1);
+assert.ok(rain.classList.contains('hidden'),'the follow-up DM should be dry');
+assert.equal(rainFrame,null);
 loadAt('sportsDay',[],2);
 assert.equal(get('cgFrame').dataset.outfit,'SPORT_B');
 loadAt('dmNight',[],1);

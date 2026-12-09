@@ -1,4 +1,4 @@
-# 우리 사이의 거리 — 스토리라인 및 트리거 (DEMO 0.21)
+# 우리 사이의 거리 — 스토리라인 및 트리거 (DEMO 0.22)
 
 **메인 메시지: 남에게 진심으로 관심을 갖자.**
 
@@ -50,7 +50,7 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | 번호 | 연석이 열렸을 때의 선택지 |
 |---:|---|
 | 1 | 시간도 괜찮아. 나란히 앉아서 같이 듣고 싶어. |
-| 2 | 가고 싶은데, 끝나는 시간과 돌아오는 길부터 같이 확인하자. |
+| 2 | 나도 가고 싶어. 막차 시간 먼저 볼까? |
 | 3 | 나는 그날 어렵겠어. 네가 가고 싶으면 먼저 네 자리를 잡아. |
 
 ## 학업 시스템
@@ -331,24 +331,24 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 
 | 장면 | 선택지 | 관계 변화 | 학교 변화 | 조건 / 플래그 | 다음 |
 |---|---|---|---|---|---|
-| `prologue` | 1. 좋아. 뭐 할까? | 친밀+3, 호감+2 | 준비도+3, 컨디션-3 | `accept` | `race` |
+| `prologue` | 1. 좋아. 예매 시작할 때 전화해 줘. | 친밀+3, 호감+2 | 준비도+3, 컨디션-3 | `accept` | `race` |
 | `prologue` | 2. 오늘은 좀 피곤해서. 내일 어때? | 신뢰+2 | 컨디션+9 | `respect` | `nextday` |
 | `prologue` | 3. 읽고 나중에 답장한다. | — | — | — | `nextday` |
 | `prologue` | 4. 숙제 끝내고 20분 정도 통화할래? | 신뢰+2, 친밀+1 | 준비도+8, 컨디션-3 | `respect` | `race` |
 | `prologue` | 5. 예매는 못 도와줘도 잠깐 얘기할 수 있어. | 친밀+2 | — | `smallTalk` | `nextday` |
-| `race` | 1. 기다릴게. 나는 이 가격까지 괜찮은데, 너는 어때? | 친밀+3, 호감+3 | 컨디션-5 | `racing` | `raceB` |
+| `race` | 1. 응, 같이 기다릴게. 가격표에 있는 저 좌석이면 난 괜찮아. 넌 어때? | 친밀+3, 호감+3 | 컨디션-5 | `racing` | `raceB` |
 | `race` | 2. 난 예매가 처음이야. 자리표부터 같이 봐도 돼? | 신뢰+3, 호감+2 | — | `racing` | `raceB` |
 | `race` | 3. 숙제가 남아서 여기까지만 같이 볼 수 있어. | 친밀+1 | 컨디션+4 | — | `morningRoutine` |
 | `race` | 4. 베텔기우스를 공연장에서 듣고 싶은 이유가 더 궁금해. | 신뢰+2, 친밀+1 | — | `curiosity` | `raceB` |
 | `race` | 5. 두 자리가 없으면 무리하지 말고 같이 방법을 생각해 보자. | 친밀+3 | — | `sharedPace` | `raceB` |
-| `raceB` | 1. 혼자라도 가보고 싶다면 잡아. 난 네가 무대 어땠는지 들으면 좋아. | 신뢰+1, 친밀+1 | — | `trackTalk` | `morningRoutine` |
-| `raceB` | 2. 둘이 보는 게 더 좋다면 오늘은 넘기고 공식 취소표를 기다려도 돼. | 호감+1, 친밀+2 | — | `sharedJoy` | `morningRoutine` |
+| `raceB` | 1. 혼자서도 가고 싶으면 그 자리 잡아. 공연 어땠는지 나중에 들려줘. | 신뢰+1, 친밀+1 | — | `trackTalk` | `morningRoutine` |
+| `raceB` | 2. 우리 둘이 가고 싶으면 취소표 나올 때까지 기다려 볼까? | 호감+1, 친밀+2 | — | `sharedJoy` | `morningRoutine` |
 | `raceB` | 3. 결정은 네가 하면 돼. 난 내일 수업 때문에 먼저 잘게. | 신뢰+1 | — | `respect` | `morningRoutine` |
 | `nextday` | 1. 응. 점심에 보자. | 호감+2, 친밀+2 | — | `accept` | `morningRoutine` |
-| `nextday` | 2. 어제 못 놀아서 미안해. | 신뢰+3 | — | — | `morningRoutine` |
+| `nextday` | 2. 어제 예매는 어떻게 됐어? | 신뢰+3 | — | — | `morningRoutine` |
 | `nextday` | 3. 오늘도 할 일이 좀 있어. | 신뢰+1 | — | — | `morningRoutine` |
 | `nextday` | 4. 점심은 조금 어렵고 방과 후 잠깐 어때? | 신뢰+2 | — | `respect` | `morningRoutine` |
-| `nextday` | 5. 오늘은 네가 먼저 하고 싶은 거 정해봐. | 친밀+1, 신뢰+1 | — | `curiosity` | `morningRoutine` |
+| `nextday` | 5. 점심 먹고 어디로 걸을까? 네가 가고 싶은 데 있어? | 친밀+1, 신뢰+1 | — | `curiosity` | `morningRoutine` |
 | `morningRoutine` | 1. 오늘은 같이 교실까지 가자. | 친밀+1 | — | — | `carPhoto` |
 | `morningRoutine` | 2. 아침에 어떤 걸 할 때 기분이 좋아? | 신뢰+1 | — | `morningSong` | `carPhoto` |
 | `morningRoutine` | 3. 나는 오늘 준비할 게 있어서 먼저 갈게. | — | 준비도+3 | — | `carPhoto` |
@@ -356,11 +356,11 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `carPhoto` | 2. 베텔기우스를 현장에서 들으면 어떨 것 같아? | 신뢰+2 | — | `carDetail` | `school` |
 | `carPhoto` | 3. 내가 보는 부분은 달라도 네가 왜 좋아하는지는 알겠어. | 친밀+2 | — | `differentTaste` | `school` |
 | `carPhoto` | 4. 오케이! 오늘은 좀 피곤해서 나중에 더 얘기하자. | 신뢰+1 | — | `respect` | `school` |
-| `school` | 1. ㅋㅋㅋ 다음 것도 보여줘. | 친밀+3, 호감+2 | — | — | `lunchPause` |
+| `school` | 1. 다음 영상은 쉬는 시간에 같이 보자. | 친밀+3, 호감+2 | — | — | `lunchPause` |
 | `school` | 2. 영상보다 네 반응이 더 웃겨. | 신뢰+2 | — | — | `lunchPause` |
 | `school` | 3. 나 먼저 가야 돼. 나중에 봐. | — | — | — | `lunchPause` |
 | `school` | 4. 이 영상은 어떤 부분이 제일 웃겼어? | 신뢰+1, 친밀+2 | — | `noticeHumor` | `lunchPause` |
-| `school` | 5. 나도 오늘 너한테 보여주고 싶은 게 있어. | 친밀+3 | — | `mutualShare` | `lunchPause` |
+| `school` | 5. 나도 보여 주고 싶은 사진 있어. 쉬는 시간에 볼래? | 친밀+3 | — | `mutualShare` | `lunchPause` |
 | `lunchPause` | 1. 아니. 평소에 무슨 생각하는지 듣는 것도 재밌어. | 친밀+2 | — | — | `library` |
 | `lunchPause` | 2. 별말도 좋지만 너도 내 얘기 들어줘야 돼. | 신뢰+1, 친밀+1 | — | — | `library` |
 | `lunchPause` | 3. 나는 조금 조용히 쉬고 싶은데 같이 있어도 괜찮아? | 신뢰+1 | 컨디션+6 | — | `library` |
@@ -370,8 +370,8 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `libraryNotes` | 1. 어떤 부분이 오래 남는 이야기가 좋아? | 신뢰+2 | — | `bookDetail` | `studyBreak` |
 | `libraryNotes` | 2. 우리 각자 마음에 드는 책 한 권씩 골라보자. | 친밀+2 | 준비도+3 | — | `studyBreak` |
 | `libraryNotes` | 3. 나는 오늘 공부할 자료를 찾고 있었어. 같이 둘러볼까? | — | 준비도+7 | — | `studyBreak` |
-| `studyBreak` | 1. 힌트부터 줄게. 네 방식으로 한번 생각해 봐. | 신뢰+2 | 준비도+10 | `studyMutual` | `walk` |
-| `studyBreak` | 2. 내가 풀었던 방법을 보여줄게. 다르면 같이 비교하자. | 친밀+2, 신뢰+1 | 준비도+10 | `studyMutual` | `walk` |
+| `studyBreak` | 1. 나도 답은 모르겠는데, 조건 하나씩 보면서 같이 시작해 볼래? | 신뢰+2 | 준비도+10 | `studyMutual` | `walk` |
+| `studyBreak` | 2. 이거 지난번 문제랑 비슷해 보여. 그때 푼 방법으로 해볼까? | 친밀+2, 신뢰+1 | 준비도+10 | `studyMutual` | `walk` |
 | `studyBreak` | 3. 지금은 나도 막혔어. 선생님께 같이 물어보자. | 신뢰+2 | 준비도+6 | `honestLearning` | `walk` |
 | `walk` | 1. 좋아. 같이 돌아가자. | 친밀+4, 호감+3 | — | `walk` | `cafe` |
 | `walk` | 2. 조금이라면 괜찮아. | 신뢰+3, 친밀+2 | — | `walk` | `cafe` |
@@ -379,11 +379,11 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `walk` | 4. 좋아. 너 오늘 가보고 싶었던 곳 있어? | 신뢰+2, 친밀+1 | — | `walk` | `cafe` |
 | `walk` | 5. 오늘은 집에 일찍 가야 해. 대신 다음에 내가 먼저 물어볼게. | 신뢰+2 | — | `respect` | `musicChat` |
 | `cafe` | 1. 나도 너랑 있을 때 그래. | 신뢰+3, 설렘+3, 호감+2 | — | `honest` | `afterCafe` |
-| `cafe` | 2. 네가 쉬지 않고 말하는 덕분인가 봐.ㅋㅋ | 친밀+3, 호감+1 | — | — | `afterCafe` |
-| `cafe` | 3. 아까 새로 시킨 음료 어땠어? 나도 다음에 먹어볼까. | 친밀+1 | — | — | `afterCafe` |
+| `cafe` | 2. 다음엔 우리 둘 다 할 말 없으면 그냥 창밖이나 보자. | 친밀+3, 호감+1 | — | — | `afterCafe` |
+| `cafe` | 3. 아까 네가 고른 음료도 궁금해. 다음에 나도 마셔볼까? | 친밀+1 | — | — | `afterCafe` |
 | `cafe` | 4. 어떤 순간에 그렇게 편하다고 느꼈어? | 신뢰+3 | — | `cafeDetail` | `afterCafe` |
 | `cafe` | 5. 나도 편해. 그래도 혼자 있고 싶은 날은 편하게 말해줘. | 신뢰+3, 친밀+1 | — | `respect` | `afterCafe` |
-| `afterCafe` | 1. 좋아. 다음에는 네가 가보고 싶은 데도 알려줘. | 신뢰+1 | — | — | `musicChat` |
+| `afterCafe` | 1. 좋아. 내가 자주 가는 곳 하나 생각났어. 다음에 같이 가자. | 신뢰+1 | — | — | `musicChat` |
 | `afterCafe` | 2. 다음엔 복숭아 아이스티 있는 곳도 찾아보자. | 호감+1 | — | `rememberDrink` / 기억:learnedDrink | `musicChat` |
 | `afterCafe` | 3. 이번 주는 조금 바쁠 것 같아. 다음 주에 얘기하자. | 신뢰+1 | 컨디션+5 | — | `musicChat` |
 | `musicChat` | 1. 수평선 마지막 부분에서 어떤 느낌이 제일 좋아? | 신뢰+2, 친밀+1 | — | `musicDetail` | `clubNotice` |
@@ -401,11 +401,11 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `clubMove` | 1. 못하던 게 조금씩 나아지는 게 재밌었어. | 친밀+1 | 행사 준비+7 | — | `dmNight` |
 | `clubMove` | 2. 오늘은 피곤한데, 그래도 해보길 잘했어. | — | 컨디션+12 | — | `dmNight` |
 | `dmNight` | 1. 오늘 있었던 일 얘기해 줄까? | 친밀+3, 신뢰+2 | 컨디션-7 | `late` | `examIntro` |
-| `dmNight` | 2. 괜찮아? 얘기하고 싶은 일이 있어? | 신뢰+4, 호감+2 | 컨디션-4 | `care` | `examIntro` |
+| `dmNight` | 2. 내 얘기도 좋지만 너는 오늘 어땠어? | 신뢰+4, 호감+2 | 컨디션-4 | `care` | `examIntro` |
 | `dmNight` | 3. 피곤하면 오늘은 쉬자. 내일 학교에서 봐. | 신뢰+2 | 컨디션+10 | — | `examIntro` |
-| `dmNight` | 4. 나 조금 피곤한데 10분은 괜찮아. 어떤 얘기부터 할래? | 신뢰+3, 친밀+1 | 컨디션-3 | `late` | `examIntro` |
-| `dmNight` | 5. 지금은 길게 못 듣지만 내일 점심에 만나서 듣고 싶어. | 신뢰+3 | 컨디션+7 | `followUp` | `examIntro` |
-| `examIntro` | 1. 범위별로 나눠서 매일 조금씩 공부할래. | — | 준비도+18, 컨디션-5 | `studyPlan` | `examSolo` |
+| `dmNight` | 4. 10분 정도는 괜찮아. 나부터 오늘 있었던 일 하나 얘기할까? | 신뢰+3, 친밀+1 | 컨디션-3 | `late` | `examIntro` |
+| `dmNight` | 5. 내일 점심에 서로 하루 어땠는지 얘기할래? 지금은 졸려서 좀 누우려고. | 신뢰+3 | 컨디션+7 | `followUp` | `examIntro` |
+| `examIntro` | 1. 남은 시간을 단원별로 나눠서 볼래. | — | 준비도+18, 컨디션-5 | `studyPlan` | `examSolo` |
 | `examIntro` | 2. 서로 모르는 문제를 정리해서 같이 보자. | 친밀+1, 신뢰+1 | 준비도+15, 컨디션-4 | `studyMutual` | `examGroup` |
 | `examIntro` | 3. 지금 좀 지쳐서 오늘은 쉬고 내일부터 집중하려고. | — | 준비도+7, 컨디션+16 | `respect` | `examRest` |
 | `examIntro` | 4. 시간이 부족하니까 중요한 개념부터 집중할래. | — | 준비도+14, 컨디션-3 | — | `examSolo` |
@@ -420,10 +420,10 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `examWait` | 1. 일단 잘 쉬고 결과 나오면 차분하게 확인해. | — | 컨디션+12 | — | `examReviewOne` |
 | `examWait` | 2. 어려웠던 것만 적어두고 다음 시험을 준비해. | — | 준비도+6 | — | `examReviewOne` |
 | `examWait` | 3. 오늘은 시험 말고 좋아하는 일에 시간을 쓰자. | 친밀+1 | 컨디션+10 | — | `examReviewOne` |
-| `examReviewOne` | 1. 틀린 원인이 무엇인지 같이 살펴볼까? | 신뢰+2 | 준비도+8 | `examReview` | `afterSchool` |
-| `examReviewOne` | 2. 결과랑 관계없이 수고했어. 오늘은 쉬자. | 친밀+1 | 컨디션+15 | — | `afterSchool` |
-| `examReviewOne` | 3. 서로 점수를 비교하기보다 각자 다음 목표를 정하자. | 신뢰+1 | 준비도+5 | — | `afterSchool` |
-| `afterSchool` | 1. 고마워. 근데 네가 어떻게 찾았어? | 친밀+1, 신뢰+1 | — | `noticeHelp` | `vending` |
+| `examReviewOne` | 1. 나도 막판에 급해지더라. 다음엔 마지막 3분을 검산에 써 볼까? | 신뢰+2 | 준비도+8 | `examReview` | `afterSchool` |
+| `examReviewOne` | 2. 너도 고생했어. 점수도 나왔으니 오늘은 쉬자. | 친밀+1 | 컨디션+15 | — | `afterSchool` |
+| `examReviewOne` | 3. 다음 시험 때 각자 하나씩만 바꿔 보자. 나는 어려운 문제에서 오래 안 버텨 보려고. | 신뢰+1 | 준비도+5 | — | `afterSchool` |
+| `afterSchool` | 1. 근데 내 물건인 건 어떻게 알아봤어? | 친밀+1, 신뢰+1 | — | `noticeHelp` | `vending` |
 | `afterSchool` | 2. 네가 챙겨줘서 정말 다행이야. 덕분에 살았다. | 호감+1, 신뢰+1 | — | `gratitude` | `vending` |
 | `afterSchool` | 3. 나중에 네가 필요한 것도 있으면 말해 줘. | 신뢰+1 | — | `mutualCare` | `vending` |
 | `vending` | 1. 오늘 마시고 싶은 게 어떤 쪽이야? | 신뢰+2 | — | `curiosity` | `hallwayErrand` |
@@ -448,23 +448,23 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `weekendCheck` | 1. 오후에 가능한 시간을 확인해서 알려줄게. | 신뢰+1 | — | — | `trackMemory` |
 | `weekendCheck` | 2. 내가 오후에 두 시간 정도 가능해. 짧게 만나도 괜찮아? | 친밀+1 | — | — | `trackMemory` |
 | `weekendCheck` | 3. 일정이 아직 확실하지 않아. 미리 약속을 정하지 말자. | — | 컨디션+5 | — | `trackMemory` |
-| `trackMemory` | 1. 몬차 경기 하이라이트 어때? | 친밀+1 | — | `tryMonza` | `raceReplay` |
-| `trackMemory` | 2. 스즈카 그랑프리 다시보기는 어때? | 친밀+1 | — | `trySuzuka` | `raceReplay` |
+| `trackMemory` | 1. 몬차 하이라이트도 궁금해. 그거 목록에 넣어 둘까? | 친밀+1 | — | `tryMonza` | `raceReplay` |
+| `trackMemory` | 2. 스즈카도 저장해 둘까? 코너 이어지는 부분이 궁금해. | 친밀+1 | — | `trySuzuka` | `raceReplay` |
 | `trackMemory` | 3. 네가 좋아하는 야스 마리나에서 열린 아부다비 GP 볼까? | 호감+2, 친밀+2, 신뢰+1 | — | `rememberTrack` / 기억:learnedTrack | `raceReplay` |
-| `trackMemory` | 4. 실버스톤 경기 하이라이트 어때? | 친밀+1 | — | `tryRing` | `raceReplay` |
+| `trackMemory` | 4. 실버스톤도 후보에 넣자. 거기서 막스가 어떻게 달리는지도 궁금해. | 친밀+1 | — | `tryRing` | `raceReplay` |
 | `trackMemory` | 5. 오늘 네가 보고 싶은 그랑프리는 어디야? | 신뢰+2 | — | `currentPreference` | `raceReplay` |
 | `trackMemory` | 6. 난 오늘 쉬고 싶어. 다음에 같이 보자. | 신뢰+1 | — | `respect` | `raceReplay` |
 | `raceReplay` | 1. 막스가 저기서 들어갈 때 뭐가 그렇게 좋았어? | 신뢰+2 | — | — | `weekend` |
 | `raceReplay` | 2. 다음엔 야스 마리나 야간 온보드도 같이 보자. | 호감+1 | — | `rememberTrack` / 기억:learnedTrack | `weekend` |
-| `raceReplay` | 3. 나도 내가 좋아하는 분야에서 그런 경험이 있었어. | 친밀+2 | — | — | `weekend` |
+| `raceReplay` | 3. 나도 좋아하는 장면은 여러 번 돌려 봐. 다음엔 내가 자꾸 보는 영상도 보여 줄게. | 친밀+2 | — | — | `weekend` |
 | `weekend` | 1. 네가 먹고 싶은 걸로 하자. | 호감+3, 신뢰+2 | — | — | `weekendPhoto` |
 | `weekend` | 2. 처음 가보는 데 골라보자. | 친밀+3, 설렘+2 | — | `newplace` | `weekendPhoto` |
 | `weekend` | 3. 미안. 오래 있긴 좀 어려울 것 같아. | 신뢰+1 | — | — | `weekendPhoto` |
 | `weekend` | 4. 서로 먹고 싶은 거 하나씩 말하고 중간 지점 찾자. | 신뢰+2, 친밀+1 | — | `mutualPlan` | `weekendPhoto` |
 | `weekend` | 5. 오늘은 가볍게 가까운 데만 둘러보는 건 어때? | 신뢰+1, 친밀+1 | — | `sharedPace` | `weekendPhoto` |
 | `weekendPhoto` | 1. 너한테 그날 가장 기억에 남는 순간은 뭐였어? | 신뢰+2, 설렘+1 | — | `memoryStory` | `bookstoreStop` |
-| `weekendPhoto` | 2. 내가 기억하는 순간은 네가 사진 못 찍는다고 웃던 때야. | 친밀+2, 호감+1 | — | `sharedMemory` | `bookstoreStop` |
-| `weekendPhoto` | 3. 그 사진 언제 한번 같이 다시 보자. | 친밀+1 | — | `sharedMemory` | `bookstoreStop` |
+| `weekendPhoto` | 2. 네가 초점 안 맞는다고 웃던 게 기억나. | 친밀+2, 호감+1 | — | `sharedMemory` | `bookstoreStop` |
+| `weekendPhoto` | 3. 지금 보고 있는 사진, 나한테도 보내 줄래? | 친밀+1 | — | `sharedMemory` | `bookstoreStop` |
 | `bookstoreStop` | 1. 내가 고른 책을 보여주고 윤서의 선택도 물어본다. | 친밀+2 | — | — | `thought` |
 | `bookstoreStop` | 2. 전에 읽고 오래 생각나는 이야기가 좋다고 했지. 이런 책은 어때? | 호감+1 | — | `rememberBook` / 기억:bookDetail | `thought` |
 | `bookstoreStop` | 3. 오늘은 구경만 하고 나중에 다시 오자. | — | 컨디션+5 | — | `thought` |
@@ -476,36 +476,36 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `festivalPrep` | 1. 어느 부분을 도와주면 제일 편할까? | 신뢰+2 | — | `askHelp` | `festivalDay` |
 | `festivalPrep` | 2. 나도 해야 할 일이 있어서 15분 정도 도와줄게. | 신뢰+2 | — | `respect` | `festivalDay` |
 | `festivalPrep` | 3. 각자 잘하는 부분을 나눠서 해보자. | 친밀+2 | — | `studyMutual` | `festivalDay` |
-| `festivalDay` | 1. 아까부터 바빴지. 쉬었다 갈래? | 신뢰+2 | — | `noticeTired` | `festivalClean` |
+| `festivalDay` | 1. 도와주러 가기 전에 잠깐 물 마시고 갈래? 아까부터 계속 서 있었잖아. | 신뢰+2 | — | `noticeTired` | `festivalClean` |
 | `festivalDay` | 2. 다른 친구들이랑 준비하던 것도 마저 하고 와. | 신뢰+2 | — | `respect` | `festivalClean` |
-| `festivalDay` | 3. 우리 같이 만든 안내판 사진 하나 찍어둘까? | 친밀+2, 설렘+1 | — | `festivalMemory` | `festivalClean` |
-| `festivalDay` | 4. 지난번 문제 풀 때처럼 서로 잘하는 거 나눠서 마지막까지 해보자. | 호감+1, 신뢰+2 | — | `rememberStudy` / 기억:studyMutual | `festivalClean` |
+| `festivalDay` | 3. 가려는 데 잠깐이면 돼. 안내판 사진만 찍고 갈래? | 친밀+2, 설렘+1 | — | `festivalMemory` | `festivalClean` |
+| `festivalDay` | 4. 전에 같이 문제 풀 때처럼 나눠서 할까? 네가 어디 가는지 알려 주면 나도 도울게. | 호감+1, 신뢰+2 | — | `rememberStudy` / 기억:studyMutual | `festivalClean` |
 | `festivalClean` | 1. 잘 마무리했으니 같이 정리하고 끝내자. | 신뢰+1 | 컨디션-3 | — | `conflict` |
 | `festivalClean` | 2. 어떤 순간이 제일 즐거웠는지 물어본다. | 신뢰+1 | — | `festivalMemory` | `conflict` |
 | `festivalClean` | 3. 지금 지쳤다면 먼저 쉬어도 괜찮아. | 친밀+1 | — | — | `conflict` |
 | `conflict` | 1. 조금 걱정되네. 지금 얘기할 수 있어? | 신뢰+4, 호감+1 | — | `repair` | `repair` |
 | `conflict` | 2. 알겠어. 오늘은 네 할 일부터 해. | 신뢰+3 | — | `space` | `space` |
-| `conflict` | 3. 기다리고 있었는데. 반복되니까 조금 서운해. | 신뢰+1, 피로+1 | — | — | `hurt` |
-| `conflict` | 4. 기다리고 있었어서 조금 아쉬워. 네가 괜찮을 때 이야기하자. | 신뢰+3, 피로0 | — | `repair` | `repair` |
+| `conflict` | 3. 나 이미 나갈 준비 다 했어. 이제야 들으니까 서운해. | 신뢰+1, 피로+1 | — | — | `hurt` |
+| `conflict` | 4. 좀 아쉽긴 해. 나도 오늘 만나려고 시간을 비워 뒀거든. 나중에 괜찮을 때 얘기하자. | 신뢰+3, 피로0 | — | `repair` | `repair` |
 | `conflict` | 5. 지금 자세히 말 안 해도 돼. 하지만 다음엔 미리 알려줄 수 있을까? | 신뢰+3 | — | `repair` | `repair` |
 | `conflict` | 6. 오늘 못 오는 거 보니까 나랑 약속이 중요하지 않은 거네. | 피로+5, 신뢰-2 | — | `assumption` | `hurt` |
 | `repair` | 1. 솔직하게 설명해줘서 고마워. 다음부터 서로 얘기하자. | 신뢰+4, 친밀+2 | — | `repair` | `semesterPrep` |
 | `repair` | 2. 서운하긴 했어. 그래도 이제 알겠어. | 신뢰+3, 호감+2 | — | `honest` | `semesterPrep` |
 | `repair` | 3. 됐어. 그냥 넘어가자. | 피로+1 | — | — | `semesterPrep` |
 | `repair` | 4. 우리 둘 다 바쁠 수 있으니까 다음에는 먼저 일정 확인하자. | 신뢰+3, 피로-2 | — | `repair` | `semesterPrep` |
-| `repair` | 5. 내가 원한 건 무조건 만나는 게 아니라 미리 알려주는 거였어. | 신뢰+3, 피로-2 | — | `honest` | `semesterPrep` |
+| `repair` | 5. 못 만나는 건 괜찮아. 한 줄만 먼저 왔으면 나도 덜 기다렸을 것 같아. | 신뢰+3, 피로-2 | — | `honest` | `semesterPrep` |
 | `space` | 1. 좋아. 급하게 잡을 필요 없으니까 천천히 정하자. | 신뢰+4, 호감+2 | — | `repair` | `semesterPrep` |
-| `space` | 2. 그래. 우리 일정 먼저 확인해 보자. | 친밀+2 | — | — | `semesterPrep` |
+| `space` | 2. 알겠어. 난 이번 주 일정 확인하고 먼저 알려 줄게. | 친밀+2 | — | — | `semesterPrep` |
 | `space` | 3. 지금은 잘 모르겠어. 좀 더 생각할게. | — | — | — | `semesterPrep` |
 | `space` | 4. 지금은 약속보다 네가 좀 나아졌다니 다행이야. | 신뢰+2 | — | `repair` | `semesterPrep` |
-| `space` | 5. 다음에는 우리가 가능한 날을 함께 정해보자. | 신뢰+2, 친밀+1 | — | `mutualPlan` | `semesterPrep` |
+| `space` | 5. 다음엔 아무것도 미리 정하지 말고, 둘 다 여유 있는 날에 만나자. | 신뢰+2, 친밀+1 | — | `mutualPlan` | `semesterPrep` |
 | `hurt` | 1. 내가 너무 날카롭게 말했어. 미안해. | 신뢰+3, 피로-3 | — | `repair` | `semesterPrep` |
 | `hurt` | 2. 서운했던 건 맞아. 서로 조금 더 얘기해 보자. | 신뢰+2, 피로-1 | — | `honest` | `semesterPrep` |
 | `hurt` | 3. 지금은 더 이상 이야기하고 싶지 않아. | 피로+1 | — | — | `semesterPrep` |
 | `hurt` | 4. 내가 네 사정을 몰랐어. 지금은 어떻게 생각하는지 듣고 싶어. | 신뢰+3, 피로-3 | — | `repair` | `semesterPrep` |
 | `hurt` | 5. 지금은 마음을 차분히 정리하고 내일 다시 말하자. | 신뢰+2, 피로-1 | — | `respect` | `semesterPrep` |
 | `semesterPrep` | 1. 서로 헷갈리는 문제를 하나씩 설명하고 각자 공부하자. | 신뢰+1 | 준비도+24, 컨디션-7 | — | `semesterExam` |
-| `semesterPrep` | 2. 남은 범위를 정리하고 충분히 자야겠다. | — | 준비도+18, 컨디션+12 | — | `semesterExam` |
+| `semesterPrep` | 2. 오늘은 남은 범위 훑고 일찍 자야겠다. | — | 준비도+18, 컨디션+12 | — | `semesterExam` |
 | `semesterPrep` | 3. 내가 약한 과목을 먼저 집중적으로 공부할래. | — | 준비도+28, 컨디션-15 | — | `semesterExam` |
 | `semesterPrep` | 4. 오늘은 피로가 쌓여서 복습만 가볍게 한다. | — | 준비도+10, 컨디션+18 | — | `semesterExam` |
 | `semesterResults` | 1. 이번에 효과 있었던 공부법을 기억해두자. | — | 준비도+6 | `studyReflect` | `timeApart` |
@@ -518,7 +518,7 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `postExamMessage` | 2. 나도 며칠은 내 일정 정리하고 싶어. | — | 준비도+4, 컨디션+8 | — | `quiet` |
 | `postExamMessage` | 3. 결과보다 지금 서로 괜찮은지가 더 중요하네. | 신뢰+2 | — | — | `quiet` |
 | `quiet` | 1. 말하고 싶을 때 말해. 듣고 있을게. | 신뢰+3, 설렘+3 | — | `listen` | `classNotes` |
-| `quiet` | 2. 나도 얘기하고 싶은 게 있었어. 우리 한번 이야기하자. | 신뢰+3, 설렘+3 | — | `honest` | `classNotes` |
+| `quiet` | 2. 나도 하고 싶은 얘기 있어. 오늘은 열차 타고, 다음에 둘 다 시간 될 때 얘기하자. | 신뢰+3, 설렘+3 | — | `honest` | `classNotes` |
 | `quiet` | 3. 나도 요즘 생각이 많아. 일단 학기부터 끝내야지. | — | — | — | `classNotes` |
 | `quiet` | 4. 어떤 얘기든 괜찮아. 내가 마음대로 판단하지 않게 노력할게. | 신뢰+3 | — | `listen` | `classNotes` |
 | `quiet` | 5. 나도 아직 내 마음을 다 모르겠어. 조금 천천히 얘기해 보자. | 신뢰+2, 설렘+1 | — | `honest` | `classNotes` |
@@ -535,14 +535,14 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `firstTermAfternoon` | 3. 방학에는 각자 하고 싶은 걸 많이 해보자. | 신뢰+1 | 컨디션+5 | — | `lastDM` |
 | `lastDM` | 1. 응. 마지막 날 편하게 얘기하자. | 신뢰+2 | — | `listen` | `final` |
 | `lastDM` | 2. 나도 하고 싶은 이야기가 있어. 우리 서로 이야기하자. | 설렘+2, 신뢰+1 | — | `honest` | `final` |
-| `lastDM` | 3. 지난번 노래, 처음 잔잔하게 시작하는 부분이 좋다고 했었나? | 친밀+1 | — | `musicRecallAttempt` / 기억:learnedMusic | `final` |
-| `lastDM` | 4. 지난번 수평선 마지막에 소리 커지는 부분 있잖아. 오늘 다시 들었어. | 호감+2, 신뢰+1 | — | `rememberMusic` / 기억:learnedMusic | `final` |
+| `lastDM` | 3. 응, 옥상에서 보자. 아, 수평선은 네가 처음 부분을 좋아한다고 했었나? | 친밀+1 | — | `musicRecallAttempt` / 기억:learnedMusic | `final` |
+| `lastDM` | 4. 좋아, 옥상으로 갈게. 오늘 수평선 다시 듣는데 마지막에 네가 했던 말이 생각나더라. | 호감+2, 신뢰+1 | — | `rememberMusic` / 기억:learnedMusic | `final` |
 | `lastDM` | 5. 마지막 날이라고 뭐든 결정할 필요는 없어. 천천히 이야기하자. | 신뢰+2 | — | `respect` | `final` |
 | `final` | 1. 좋아해. 친구로서와는 조금 다른 마음이야. | 설렘+5, 신뢰+1 | — | `midConfess` | `midWait` / midDating |
-| `final` | 2. 네가 어떤 마음인지 먼저 듣고 싶어. | 신뢰+3, 설렘+2 | — | `midListen` | `midWait` / midDating |
+| `final` | 2. 내 말부터 하려니까 좀 떨려. 네 마음부터 들어도 돼? | 신뢰+3, 설렘+2 | — | `midListen` | `midWait` / midDating |
 | `final` | 3. 나는 지금 좋은 친구로 지내는 게 좋아. | 친밀+2 | — | `midFriend` | `midFriends` |
 | `final` | 4. 잠깐만... 아직 뭐라고 해야 할지 모르겠어. | — | — | `midWait` | `midWait` |
-| `final` | 5. 나도 너한테 궁금한 게 많아졌어. 너는 지금 어떤 마음이야? | 신뢰+3, 설렘+3 | — | `midOpen` | `midWait` / midDating |
+| `final` | 5. 나도 요즘 네 생각을 자주 해. 넌 우리 앞으로 어떻게 지내고 싶어? | 신뢰+3, 설렘+3 | — | `midOpen` | `midWait` / midDating |
 | `final` | 6. 지금은 서로 감정을 정리할 시간이 필요할 것 같아. | 신뢰+2 | — | `midWait` | `midWait` |
 | `final` | 7. 지금은 조금 거리를 두고 싶어. | — | — | `midDistance` | `midDistance` |
 | `midDating` | 1. 좋아. 나도 너랑 만나보고 싶어. | 신뢰+2, 설렘+3 | — | `startedDating` / 관계변경:dating | `newDistance` |
@@ -556,9 +556,9 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `breakDM` | 2. 시간 맞으면 같이 할 일 하나 정해볼래? | 친밀+2 | — | — | `holidayDay` |
 | `breakDM` | 3. 방학엔 우리도 데이트할 시간 있으면 좋겠다. | 호감+2, 설렘+2 | — | 관계:dating | `holidayDay` |
 | `breakDM` | 4. 당분간은 각자 해야 할 일을 하는 게 좋겠어. | — | 컨디션+8 | — | `holidayDay` |
-| `holidayDay` | 1. 하고 싶었던 취미를 좀 더 발전시켜보고 싶어. | — | 컨디션+8 | — | `vacation` |
-| `holidayDay` | 2. 새 학기 전에 부족한 과목을 복습하고 싶어. | — | 준비도+8 | — | `vacation` |
-| `holidayDay` | 3. 너는 방학 중에서 어떤 시간이 가장 좋았어? | 신뢰+1 | — | — | `vacation` |
+| `holidayDay` | 1. 응, 잠깐 걸을래. 요즘 틈날 때 하던 게 있는데 얘기해 줄까? | — | 컨디션+8 | — | `vacation` |
+| `holidayDay` | 2. 조금만 걷고 갈게. 오늘은 집에서 지난 시험 오답 좀 보려고. | — | 준비도+8 | — | `vacation` |
+| `holidayDay` | 3. 좋아, 걸으면서 얘기하자. 너는 방학 중에 언제가 제일 좋았어? | 신뢰+1 | — | — | `vacation` |
 | `vacation` | 1. 공부할 시간과 쉬는 시간을 나눠 균형 있게 보낸다. | — | 준비도+16, 컨디션+15 | `studyPlan` | `newTerm` |
 | `vacation` | 2. 취약 과목을 집중적으로 복습한다. | — | 준비도+24, 컨디션-7 | — | `newTerm` |
 | `vacation` | 3. 이번 주는 충분히 쉬면서 컨디션을 회복한다. | — | 준비도+5, 컨디션+26 | — | `newTerm` |
@@ -578,7 +578,7 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `sportsNotice` | 4. 부담 없이 내가 할 수 있는 작은 역할부터 해볼래. | — | 행사 준비+8, 컨디션+7 | `support` | `supportPractice` |
 | `relayPractice` | 1. 여러 번 반복해서 바통 타이밍을 맞춘다. | — | 행사 준비+24, 컨디션-11 | — | `practiceBreak` |
 | `relayPractice` | 2. 서로의 페이스를 확인하며 무리하지 않고 연습한다. | 신뢰+1 | 행사 준비+19, 컨디션+5 | — | `practiceBreak` |
-| `relayPractice` | 3. 잘 안 되는 부분만 짧게 연습하고 푼다. | — | 행사 준비+15, 컨디션+10 | — | `practiceBreak` |
+| `relayPractice` | 3. 바통 놓친 구간만 한 번 더 맞추고 가볍게 몸을 푼다. | — | 행사 준비+15, 컨디션+10 | — | `practiceBreak` |
 | `teamPractice` | 1. 각자 잘하는 역할을 물어보고 배치한다. | 신뢰+1 | 행사 준비+24, 컨디션-6 | — | `practiceBreak` |
 | `teamPractice` | 2. 게임 흐름을 맞추는 연습 위주로 한다. | — | 행사 준비+21, 컨디션-5 | — | `practiceBreak` |
 | `teamPractice` | 3. 짧게 연습하고 휴식을 충분히 취한다. | — | 행사 준비+14, 컨디션+15 | — | `practiceBreak` |
@@ -629,13 +629,13 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `examRecovery` | 3. 공부 말고 오늘 하고 싶은 얘기부터 하자. | 친밀+2 | 컨디션+8 | — | `schoolTrip` |
 | `schoolTrip` | 1. 각자 보고 싶은 곳 하나씩 정해서 둘 다 가보자. | 신뢰+2, 친밀+1 | — | `mutualPlan` | `fieldPhoto` |
 | `schoolTrip` | 2. 시간이 짧으니까 각자 둘러보고 나중에 만나자. | 신뢰+1 | — | — | `fieldPhoto` |
-| `schoolTrip` | 3. 오늘은 네가 보고 싶다는 풍경이 궁금해서 같이 가볼래. | 호감+1, 친밀+1 | — | — | `fieldPhoto` |
-| `schoolTrip` | 4. 나는 전시를 보고 싶어. 다음에 사진도 같이 찍자. | 신뢰+1 | — | — | `fieldPhoto` |
+| `schoolTrip` | 3. 산책로는 나도 궁금해. 사진 몇 장 찍고 시간 남으면 전시장 쪽에 가 볼래? | 호감+1, 친밀+1 | — | — | `fieldPhoto` |
+| `schoolTrip` | 4. 나는 전시부터 볼래. 모이는 곳에서 만나면 네 사진도 보여 줘. | 신뢰+1 | — | — | `fieldPhoto` |
 | `fieldPhoto` | 1. 사진 중에서 가장 마음에 드는 건 뭐야? | 신뢰+1 | — | `photoMemory` | `photoRecall` |
 | `fieldPhoto` | 2. 나도 오늘 재밌었던 거 하나 보여줄게. | 친밀+2 | — | `mutualShare` | `photoRecall` |
 | `fieldPhoto` | 3. 오늘 즐거웠어. 이제 모이는 시간에 맞춰 가자. | — | 컨디션+5 | — | `photoRecall` |
 | `photoRecall` | 1. 네가 좋아하던 빛이 들어온 사진 기억나. | 호감+1 | — | `photoMemory` / 기억:photoMemory | `libraryFuture` |
-| `photoRecall` | 2. 마지막에 서로 사진 보여주던 순간이 좋았어. | 친밀+2 | — | — | `libraryFuture` |
+| `photoRecall` | 2. 모이는 곳에서 네가 사진 보여 줬을 때. 그때 빛이 진짜 예쁘더라. | 친밀+2 | — | — | `libraryFuture` |
 | `photoRecall` | 3. 네가 기억하는 장면도 궁금해. | 신뢰+1 | — | — | `libraryFuture` |
 | `libraryFuture` | 1. 흥미 있었던 경험을 하나 이야기해준다. | 친밀+1 | — | — | `careerSurvey` |
 | `libraryFuture` | 2. 나도 아직 고민 중이야. 같이 알아볼까? | 신뢰+1 | 준비도+5 | — | `careerSurvey` |
@@ -647,11 +647,11 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `careerDM` | 1. 그 취미들 중에 직접 해 보고 싶은 일도 있어? | 신뢰+2 | — | `careerInterest` | `careerFollow` |
 | `careerDM` | 2. 꼭 지금 정할 필요는 없으니 천천히 알아보자. | 신뢰+1 | — | — | `careerFollow` |
 | `careerDM` | 3. 서로 관심 있는 분야를 찾아보고 다음에 이야기하자. | 친밀+1 | 준비도+6 | `careerInterest` | `careerFollow` |
-| `careerDM` | 4. 내가 좋아하는 분야는 있지만 네가 원하는 길도 따로 있을 수 있지. | 신뢰+2 | — | — | `careerFollow` |
+| `careerDM` | 4. 그 얘기 들으니까 나도 뭘 직접 해보고 싶은지 다시 생각해 보게 돼. | 신뢰+2 | — | — | `careerFollow` |
 | `careerFollow` | 1. 어떤 경험을 해보면 도움이 될지 같이 생각해보자. | 신뢰+2 | 준비도+5 | — | `weekendPlan` |
 | `careerFollow` | 2. 네가 원하는 방식으로 결정할 때까지 기다릴게. | 신뢰+1 | — | — | `weekendPlan` |
 | `careerFollow` | 3. 나도 내 진로에 대해 조금 더 구체적으로 찾아볼래. | — | 준비도+8 | — | `weekendPlan` |
-| `weekendPlan` | 1. 연인으로서 작은 데이트를 하고 싶어. 시간 맞춰볼까? | 호감+2, 설렘+1 | — | `weekendDate` / 관계:dating | `datingWeekend` |
+| `weekendPlan` | 1. 이번 주말에 우리 카페라도 갈까? 네가 편한 시간이 언제야? | 호감+2, 설렘+1 | — | `weekendDate` / 관계:dating | `datingWeekend` |
 | `weekendPlan` | 2. 주말에 공연 영상 같이 볼래? 다음 예매 공지도 봐 두자. | 친밀+2 | — | `friendActivity` / 관계:friends | `friendWeekend` |
 | `weekendPlan` | 3. 산책하면서 조금 더 이야기하고 싶어. | 신뢰+1 | — | `sharedPace` / 관계:undecided | `openWeekend` |
 | `weekendPlan` | 4. 이번 주말에는 공부나 쉬는 시간을 갖고 싶어. | — | 준비도+8, 컨디션+14 | — | `ownWeekend` |
@@ -661,14 +661,14 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `datingWeekend` | 3. 오늘은 같이 있는 이 시간부터 즐기자. | 호감+1, 친밀+2 | — | — | `weekendAfter` |
 | `datingWeekend` | 4. 서로 보고 싶어도 일정이 안 맞을 수 있으니 편한 연락 방법을 정해보자. | 신뢰+2 | — | `futureRespect` | `weekendAfter` |
 | `friendWeekend` | 1. 둘 다 되는 일요일로 알림을 맞추고, 통로 쪽 자리부터 같이 보자. | 친밀+2 | — | — | `weekendAfter` |
-| `friendWeekend` | 2. 오늘은 영상 한 곡만 보고 각자 쉬자. 예매는 날짜 보고 정해도 돼. | 신뢰+1 | 컨디션+10 | — | `weekendAfter` |
+| `friendWeekend` | 2. 일요일은 일단 표시해 두고, 오늘은 영상 한 곡만 보고 쉴까? | 신뢰+1 | 컨디션+10 | — | `weekendAfter` |
 | `friendWeekend` | 3. 오늘은 서로 공연장에서 꼭 듣고 싶은 노래를 한 곡씩 골라 보자. | 친밀+2 | — | `friendActivity` | `weekendAfter` |
 | `openWeekend` | 1. 요즘 네가 무슨 생각을 하는지 더 알아보고 싶어. | 신뢰+2, 설렘+1 | — | — | `weekendAfter` |
 | `openWeekend` | 2. 오늘은 편하게 걷고 나중에 마음을 생각해보자. | 친밀+2 | — | — | `weekendAfter` |
-| `openWeekend` | 3. 나도 아직 잘 모르겠어. 그래도 오늘 즐거웠어. | 신뢰+1 | — | — | `weekendAfter` |
+| `openWeekend` | 3. 오래 못 있어도 같이 걷길 잘했어. 다음엔 시간 될 때 조금 더 걷자. | 신뢰+1 | — | — | `weekendAfter` |
 | `ownWeekend` | 1. 다음 주를 위한 공부 계획을 정리한다. | — | 준비도+10, 컨디션+4 | — | `weekendAfter` |
 | `ownWeekend` | 2. 좋아하는 취미를 하며 컨디션을 회복한다. | — | 컨디션+17 | — | `weekendAfter` |
-| `weekendAfter` | 1. 내 일상을 얘기하고 윤서의 주말도 듣는다. | 친밀+2 | — | — | `winterWalk` |
+| `weekendAfter` | 1. 주말에 있었던 일 하나 얘기하고, 윤서는 뭐 했는지 물어본다. | 친밀+2 | — | — | `winterWalk` |
 | `weekendAfter` | 2. 나는 당분간 공부를 조금 더 집중하고 싶어. | — | 준비도+8 | — | `winterWalk` |
 | `weekendAfter` | 3. 지금은 서로의 시간이 조금 더 필요할 수도 있겠다. | 신뢰+1 | 컨디션+6 | — | `winterWalk` |
 | `winterWalk` | 1. 연인으로 지내면서도 각자 목표와 시간을 존중하자. | 신뢰+3, 설렘+2 | — | `relationshipRenew` / 관계:dating / 관계변경:dating | `lateDating` |
@@ -679,7 +679,7 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `lateTalk` | 1. 나도 좋아해. 우리 연인으로 만나 볼래? | 신뢰+2, 설렘+3 | — | `startedDating` / 관계변경:dating | `winterLetter` |
 | `lateTalk` | 2. 좋은 친구로 남는 게 지금은 더 편해. | 신뢰+1 | — | 관계변경:friends | `winterLetter` |
 | `lateTalk` | 3. 지금은 결정을 내리지 않고 천천히 알아가자. | 신뢰+2 | — | 관계변경:undecided | `winterLetter` |
-| `winterLetter` | 1. 처음 네가 베텔기우스 얘기할 때 신나던 게 기억나. | 친밀+1 | — | — | `counselorVisit` |
+| `winterLetter` | 1. 네가 좋아하는 걸 얘기할 때 목소리가 조금 빨라지던 게 기억나. | 친밀+1 | — | — | `counselorVisit` |
 | `winterLetter` | 2. 네가 발키리 엔진 소리 좋아한다고 했던 날도 기억나. | 호감+1 | — | `rememberCar` / 기억:learnedCar | `counselorVisit` |
 | `winterLetter` | 3. 같이 공부하거나 각자 할 일을 응원했던 순간들도 좋았어. | 신뢰+1 | — | `schoolReflect` | `counselorVisit` |
 | `winterLetter` | 4. 오늘은 피곤하니까 내일 더 이야기하자. | — | 컨디션+10 | — | `counselorVisit` |
@@ -699,7 +699,7 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `lastStudy` | 2. 시험 시간 배분과 필요한 준비물을 확인한다. | — | 준비도+8, 컨디션+17 | — | `lastExam` |
 | `lastStudy` | 3. 아직 부족한 단원 하나만 집중해서 공부한다. | — | 준비도+19, 컨디션-7 | — | `lastExam` |
 | `lastGrades` | 1. 이번 한 해 내가 배운 것들을 생각해보자. | — | — | `schoolReflect` | `endOfExams` |
-| `lastGrades` | 2. 성적이 아쉽더라도 앞으로의 목표를 다시 세우자. | — | — | `schoolReflect` | `endOfExams` |
+| `lastGrades` | 2. 아쉬운 부분도 있지만 이제 시험은 끝났네. 앞으로 하고 싶은 일부터 생각해 볼까? | — | — | `schoolReflect` | `endOfExams` |
 | `lastGrades` | 3. 오늘은 그동안 노력한 우리를 축하하자. | 친밀+1 | 컨디션+20 | — | `endOfExams` |
 | `endOfExams` | 1. 성적과 상관없이 끝까지 해낸 우리를 축하하자. | 친밀+1 | 컨디션+12 | — | `gradPrep` |
 | `endOfExams` | 2. 앞으로도 각자의 관심사를 더 발전시켜보자. | — | — | `futureRespect` | `gradPrep` |
@@ -724,12 +724,12 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 | `graduationDM` | 2. 그동안 너랑 얘기했던 일들 생각났다. 고마웠어. | 호감+1, 친밀+1 | — | `sharedGratitude` | `graduation` |
 | `graduationDM` | 3. 졸업식은 가족과 친구들도 많이 만나니까 무리하지 말자. | 신뢰+2 | — | `futureRespect` | `graduation` |
 | `graduationDM` | 4. 오늘은 일찍 자고 내일 학교에서 봐. | — | 컨디션+13 | — | `graduation` |
-| `graduation` | 1. 다음에도 서로의 하루가 궁금할 때 편하게 연락하자. | 신뢰+2 | — | `gradKeep` | `graduationPhoto` |
-| `graduation` | 2. 졸업해도 연인으로 서로의 꿈을 응원하고 싶어. | 신뢰+2, 설렘+2 | — | `gradTogether` / 관계:dating | `graduationPhoto` |
+| `graduation` | 1. 난 졸업하고도 네 하루가 궁금할 것 같아. 가끔 연락해도 돼? | 신뢰+2 | — | `gradKeep` | `graduationPhoto` |
+| `graduation` | 2. 졸업하고 둘 다 바빠져도 계속 만나고 싶어. 네가 해 보고 싶은 일도 듣고 싶고. | 신뢰+2, 설렘+2 | — | `gradTogether` / 관계:dating | `graduationPhoto` |
 | `graduation` | 3. 앞으로도 소중한 친구로 지내고 싶어. | — | — | `gradFriend` / 관계변경:friends | `graduationPhoto` |
 | `graduation` | 4. 아직 어떤 관계일지 잘 모르겠지만, 서두르지 말자. | — | — | `gradWait` / 관계변경:undecided | `graduationPhoto` |
 | `graduation` | 5. 고마웠어. 지금은 각자의 길을 걸어가고 싶어. | — | — | `gradDistance` / 관계변경:distance | `graduationPhoto` |
-| `graduation` | 6. 한 해 동안 서로 알아간 기억을 간직하고 앞으로도 연락하자. | 신뢰+2, 친밀+2 | — | `gradMemory` | `graduationPhoto` |
+| `graduation` | 6. 나중에 오늘 같은 날이 떠오르면 서로 얘기해 주자. 졸업하고 나서도. | 신뢰+2, 친밀+2 | — | `gradMemory` | `graduationPhoto` |
 | `graduationPhoto` | 1. 오늘의 풍경을 마음에 남기고 졸업한다. | — | — | — | `gradEnd` |
 | `graduationPhoto` | 2. 함께한 모든 시간에 고마움을 전한다. | — | — | — | `gradEnd` |
 | `graduationPhoto` | 3. 각자의 새로운 시작을 조용히 응원한다. | — | — | — | `gradEnd` |
@@ -742,29 +742,29 @@ DAY 1에 윤서가 유우리 공연 예매를 함께 기다리자고 DM을 보�
 
 | 장면 | 선택지 | 변화 | 필요 조건 | 기록되는 플래그 | 다음 장면 |
 |---|---|---|---|---|---|
-| `repair` | 6. 다음에 일정이 애매할 때 어떻게 먼저 알려 줄지 같이 정하고 싶어. | 신뢰+1 | — | — | `checkInAgreement` |
+| `repair` | 6. 다음엔 늦거나 못 갈 것 같을 때 서로 어떻게 알려 줄지 같이 정해 볼래? | 신뢰+1 | — | — | `checkInAgreement` |
 | `space` | 6. 다음 약속 날짜보다, 둘 중 누가 못 갈 때 어떻게 연락할지 먼저 정할래? | 신뢰+1 | — | — | `checkInAgreement` |
 | `musicChat` | 5. 나한테도 특별한 곡이 있어. 내일 왜 좋아하는지 한 줄 써서 보내도 돼? | 친밀+1 | — | — | `playlistExchange` |
 | `musicChat` | 6. 오늘은 새 곡을 더 고르기보다 네가 고른 한 곡만 끝까지 듣고 싶어. | 신뢰+1, 친밀+1 | — | — | `clubNotice` |
 | `examReviewOne` | 4. 성적표 말고, 아깝다고 한 문제 하나만 같이 볼래? | 신뢰+1 | — | — | `examDebrief` |
-| `examReviewOne` | 5. 오늘은 시험지 덮고 쉬자. 내일 다시 봐도 되잖아. | 친밀+1, 컨디션+5 | — | — | `afterSchool` |
+| `examReviewOne` | 5. 지금 오답을 다 보면 더 지칠 것 같아. 급한 것만 체크하고 남은 건 내일 볼래. | 친밀+1, 컨디션+5 | — | — | `afterSchool` |
 | `semesterPrep` | 5. 시험 앞두고 한 가지만. 윤서야, 마지막 줄에 부호 확인하기. | 신뢰+1, 준비도+5, 컨디션+1 | `studyChecklist` | — | `semesterExam` |
-| `projectConflict` | 5. 시간은 내가 재 볼게. 네가 꼭 남기고 싶은 문장부터 골라 줄래? | 신뢰+1, 친밀+1 | — | `outlinedTogether` | `projectSubmit` |
+| `projectConflict` | 5. 길이는 내가 재 볼게. 네가 꼭 남기고 싶은 문장부터 골라 줄래? | 신뢰+1, 친밀+1 | — | `outlinedTogether` | `projectSubmit` |
 | `weekendPlan` | 6. 아직 일정이 확실하지 않으면 토요일에 한 줄씩 보내자. 그때 맞으면 보자. | 신뢰+2, 친밀+1 | `agreedCheckIn` | `keptCheckIn` | `openWeekend` |
 | `gradPrep` | 4. 우리 일정 바뀔 때 한 줄씩 먼저 보내던 얘기를 앨범에 써도 될까? | 신뢰+1 | `agreedCheckIn` 및 `keptCheckIn` | — | `albumDraft` |
-| `graduationDM` | 5. 내일 사진 찍기 전에 한 줄 보낼게. 가족 사진 끝나면 답 줘. | 신뢰+1, 친밀+1 | `albumConsent` | — | `graduation` |
-| `sportsMoment` | 4. 이 사진에 물 챙겨 주던 애가 있어. 내일 같이 찾아서 고맙다고 하자. | 친밀+1 | — | — | `sportsThanks` |
+| `graduationDM` | 5. 내일 사진 찍기 전에 한 줄 보낼게. 가족 사진 끝나면 편할 때 답해 줘. | 신뢰+1, 친밀+1 | `albumConsent` | — | `graduation` |
+| `sportsMoment` | 4. 물컵 들고 있는 친구한테 내일 같이 고맙다고 할까? | 친밀+1 | — | — | `sportsThanks` |
 | `projectAfter` | 4. 발표용으로 같이 줄였던 자료, 빠진 부분을 나중에 다시 볼래? | 신뢰+1 | `outlinedTogether` | — | `projectRetrospective` |
 | `careerFollow` | 4. 발표 자료에서 남기고 싶었던 문장 있잖아. 그때 뭐가 제일 재밌었는지도 적어 볼까? | 신뢰+1, 친밀+1 | `projectNote` | — | `weekendPlan` |
 | `winterLetter` | 7. 너랑 노래 듣고 버스에서 있었던 날을 얘기했던 게 기억나. | 신뢰+2, 친밀+1 | `sharedSongStory` | — | `counselorVisit` |
 | `winterLetter` | 8. 사진 보고 물 챙겨 준 친구를 같이 찾아갔던 날. 나는 그런 게 이상하게 오래 남아. | 신뢰+1, 친밀+2 | `thankedSupport` | — | `counselorVisit` |
 | `playlistExchange` | 1. 그날 집에 들어가기 싫어서 한 정거장 일찍 내렸어. | 신뢰+2, 친밀+1 | — | `sharedSongStory` | `clubNotice` |
 | `playlistExchange` | 2. 오늘은 곡까지만. 대신 네가 어떤 날에 수평선을 듣는지 궁금해. | 신뢰+1, 친밀+2 | — | — | `clubNotice` |
-| `examDebrief` | 1. 시험 전날에 서로 하나씩만 알려 주자. 내 건 넘긴 문제 표시하기. | 신뢰+2, 준비도+4, 컨디션-2 | — | `studyChecklist` | `afterSchool` |
+| `examDebrief` | 1. 다음 시험 전에 서로 하나씩만 알려 주자. 내 건 넘긴 문제 표시하기. | 신뢰+2, 준비도+4, 컨디션-2 | — | `studyChecklist` | `afterSchool` |
 | `examDebrief` | 2. 알림은 따로 안 맞추고, 오늘 정리한 것만 챙겨 갈래. | 친밀+1 | — | — | `afterSchool` |
 | `checkInAgreement` | 1. 늦어질 것 같으면 한 줄만 보내 줘. 나도 답 기다리며 계속 비워 두지는 않을게. | 신뢰+2, 친밀+1 | — | `agreedCheckIn` | `semesterPrep` |
 | `checkInAgreement` | 2. 별도로 약속을 더 만들기보단, 다음에 우리 둘 다 여유 있을 때 보자. | 친밀+2 | — | — | `semesterPrep` |
-| `sportsThanks` | 1. 복도에서 만나면 네가 뭘 봤는지 직접 말해 주자. | 신뢰+1, 친밀+1 | — | `thankedSupport` | `projectStart` |
+| `sportsThanks` | 1. 응. 어제 사진 보면서 네가 알아챈 것부터 말해 주자. | 신뢰+1, 친밀+1 | — | `thankedSupport` | `projectStart` |
 | `sportsThanks` | 2. 먼저 물어보고, 괜찮다고 하면 사진도 보내 주자. | 신뢰+2 | — | `thankedSupport` | `projectStart` |
 | `projectRetrospective` | 1. 빠진 문장은 한 줄로 줄여서 팀 자료에 따로 남겨 둘까? | 신뢰+2 | — | `projectNote` | `secondPrep` |
 | `projectRetrospective` | 2. 발표는 끝났으니까 오늘은 네가 왜 그 줄을 골랐는지만 듣고 싶어. | 친밀+2 | — | `projectNote` | `secondPrep` |

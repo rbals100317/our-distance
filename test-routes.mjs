@@ -34,6 +34,17 @@ for(const [id,previous] of Object.entries(beforeFollowups)){
     throw Error('existing scene or saved reply index changed: '+id);
   }
 }
+// Editorial changes may touch dialogue, but save positions and route rules must stay identical.
+const layout=()=>Object.fromEntries(Object.entries({...window.VN_STORY,raceBPair:window.VN_CONCERT_PAIR_SCENE}).map(([id,node])=>[
+  id,{
+    ...node,
+    lines:node.lines.map(([speaker,,mood])=>[speaker,mood]),
+    choices:node.choices?.map(({text,replies,...choice})=>({...choice,replies:replies.map(([speaker,,mood])=>[speaker,mood])})),
+  },
+]));
+const beforeChoicePolish=JSON.stringify(layout());
+await import('./choice-polish.js');
+if(JSON.stringify(layout())!==beforeChoicePolish)throw Error('choice copy edit changed route rules or save indices');
 const liveText=Object.values(window.VN_STORY).map(node=>[
   node.loc,node.memory?.title,node.memory?.description,
   ...node.lines.map(line=>line[1]),
