@@ -1,4 +1,4 @@
-/* Layered VN art: 14 bodies, 7 registered face overlays, 21 background illustrations. */
+/* Layered VN art: 14 bodies, 7 registered face overlays, 29 background illustrations. */
 (()=>{
   const expressions=["neutral","happy","shy","sad","angry","interested","sulking"];
   const outfits={
@@ -61,11 +61,14 @@
   const esportsArena="lol_esports_arena-evening";
   const yasMarina="f1_yas_marina-sunset";
   const watchBackgrounds={friendWeekend:"home_living-evening",raceReplay:yasMarina};
-  const backgrounds=["school_classroom-day","school_classroom-sunset","school_corridor-day","school_courtyard-day","school_courtyard-sunset","school_gate-day","school_gym-day","school_library-day","school_rooftop-day","school_rooftop-sunset","school_sportsfield-day","residential_street-day","residential_street-night","cafe-day","park_spring-day","park_autumn-day","park_winter-day","home_living-evening","study_room-evening",esportsArena,yasMarina];
+  const backgrounds=["school_classroom-day","school_classroom-sunset","school_corridor-day","school_courtyard-day","school_courtyard-sunset","school_gate-day","school_gym-day","school_library-day","school_rooftop-day","school_rooftop-sunset","school_sportsfield-day","residential_street-day","residential_street-night","cafe-day","park_spring-day","park_autumn-day","park_winter-day","home_living-evening","study_room-evening",esportsArena,yasMarina,
+    "station_platform-day","station_platform-evening","school_auditorium-day","bookstore-day",
+    "park_summer-day","residential_street-rain","school_clubroom-day","school_counseling-day"];
   function timeFor(id,node){
     const loc=node.loc||"";
     if(night.has(id)||/늦은 밤|전날 밤|밤|취침/.test(loc))return "night";
-    if(/저녁|해 질|노을|석양|방과 후/.test(loc)||["gradEnd","afterCafe"].includes(id))return "evening";
+    if(id==="futurePaths")return "day";
+    if(/저녁|해 질|노을|석양|방과 후/.test(loc)||["gradEnd","afterCafe","quiet"].includes(id))return "evening";
     if(/아침|등굣길/.test(loc))return "morning";
     return "day";
   }
@@ -77,17 +80,21 @@
     if(id==="lastStudy"||id==="examRest"||id==="ownWeekend"||id==="vacation")return "study_room-evening";
     if(theme==="watch")return watchBackgrounds[id]||"study_room-evening";
     if(node.dm||theme==="dm"||theme==="night"||theme==="bedroom")return id==="prologue"||id==="careerDM"||id==="postExamMessage"?"study_room-evening":"home_living-evening";
-    if(theme==="classroom"||theme==="clubroom")return eve?"school_classroom-sunset":"school_classroom-day";
+    if(theme==="classroom")return eve?"school_classroom-sunset":"school_classroom-day";
+    if(theme==="clubroom")return id==="counselorVisit"||id==="careerFollow"?"school_counseling-day":"school_clubroom-day";
+    if(theme==="station")return eve||nighttime?"station_platform-evening":"station_platform-day";
+    if(theme==="auditorium")return "school_auditorium-day";
+    if(theme==="bookstore")return "bookstore-day";
     if(theme==="hallway")return "school_corridor-day";
     if(theme==="library")return "school_library-day";
     if(theme==="schoolgate"||theme==="graduationgate")return "school_gate-day";
     if(theme==="gym")return "school_gym-day";
     if(theme==="sportsfield")return "school_sportsfield-day";
     if(theme==="rooftop"||theme==="sunset")return eve||nighttime?"school_rooftop-sunset":"school_rooftop-day";
-    if(theme==="street"||theme==="rain")return nighttime||/저녁|밤/.test(node.loc)?"residential_street-night":"residential_street-day";
+    if(theme==="rain")return "residential_street-rain";
+    if(theme==="street")return nighttime||/저녁|밤/.test(node.loc)?"residential_street-night":"residential_street-day";
     if(theme==="cafe")return "cafe-day";
-    if(theme==="park")return s==="WIN"?"park_winter-day":s==="AUT"?"park_autumn-day":s==="SPR"?"park_spring-day":null;
-    // There is no exact provided racing rig, station, auditorium or bookstore.
+    if(theme==="park")return {SPR:"park_spring-day",SUM:"park_summer-day",AUT:"park_autumn-day",WIN:"park_winter-day"}[s];
     return null;
   }
   function sceneArt(id,node){const key=backgroundFor(id,node);return key?'url("'+assetRoot+'backgrounds/'+key+'.webp")':window.SCENE_ART.get(node.theme);}

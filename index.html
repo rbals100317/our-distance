@@ -34,7 +34,7 @@
     .ticket-test .ticket-hint{min-height:2.5em;color:var(--muted);font-size:.9rem}
   </style>
   <link rel="stylesheet" href="vn-ui.css">
-  <link rel="stylesheet" href="character-cg.css?v=0.22">
+  <link rel="stylesheet" href="character-cg.css?v=0.23">
   <link rel="preload" href="assets/layered/body/PJ_A.webp?v=10" as="image">
   <link rel="preload" href="assets/layered/face/neutral.webp?v=10" as="image">
   <link rel="preload" href="assets/layered/backgrounds/school_rooftop-day.webp" as="image">
@@ -42,7 +42,6 @@
 <body>
   <div class="app" id="app">
     <div class="scene sunset" id="scene"><div class="geometry"><div class="sun"></div><div class="window"></div><div class="horizon"></div></div></div>
-    <canvas class="rain-effect hidden" id="rainEffect" aria-hidden="true"></canvas>
     <div class="cg-ambient" id="cgAmbient" aria-hidden="true"></div>
     <div class="cg-layer hidden" id="cgLayer" aria-hidden="true"><div class="cg-context" id="cgContext"></div><div class="cg-picture"><div class="cg-frame" id="cgFrame"></div><div class="cg-caption" id="cgCaption"></div></div></div>
     <header class="topbar hidden" id="topbar">
@@ -82,13 +81,13 @@
       <aside class="dm-sidebar"><div class="dm-eyebrow">IN-GAME MESSENGER</div><h2>메시지</h2><div class="dm-contact"><span class="dm-avatar" id="dmSideAvatar">윤</span><div style="min-width:0"><strong id="dmSideName">김윤서</strong><small>개인 대화</small></div></div><div class="dm-cg-card" id="dmCGCard"><div class="dm-cg-frame" id="dmCGFrame" role="img" aria-label="게임 캐릭터 일러스트"></div><div class="dm-cg-caption" id="dmCGCaption">일러스트</div></div><p class="dm-sidebar-note">이야기 속에서 주고받은 메시지가 저장됩니다.<br>실제 연락이 전송되는 것은 아닙니다.</p></aside>
       <div class="dm-main"><header class="dm-header"><span class="dm-avatar" id="dmHeadAvatar">윤</span><div><strong id="dmHeadName">김윤서</strong><small id="dmHeaderDate">게임 내 메시지 · DAY 01</small></div><div class="dm-header-art" id="dmHeaderArt" aria-hidden="true"></div><span class="dm-count" id="dmCount"></span></header><div class="dm-feed" id="dmFeed" role="log" aria-label="메시지 기록"></div><div class="dm-composer"><div class="dm-composer-label" id="dmComposerHint">계속 진행하면 새 메시지가 표시됩니다.</div><div class="actions dm-actions" id="dmActions"></div></div></div>
     </section>
-    <div class="title-screen" id="titleScreen"><div class="title-card"><div class="eyebrow">A story between two people</div><h1>우리 사이의 거리<span>距離のある二人</span></h1><p class="subtitle">친구라고 부르기에는 조금 가까웠고,<br>좋아한다고 말하기에는 아직 용기가 없었다.</p><div class="title-menu"><button class="title-button primary" id="newGame">새로운 이야기</button><button class="title-button" id="continueGame">이어하기</button><button class="title-button" id="galleryBtn">기억의 조각</button><button class="title-button" id="titleSettings">설정</button></div><div class="caption">DEMO 0.22 · 모든 인물과 사건은 창작된 이야기입니다.</div></div></div>
+    <div class="title-screen" id="titleScreen"><div class="title-card"><div class="eyebrow">A story between two people</div><h1>우리 사이의 거리<span>距離のある二人</span></h1><p class="subtitle">친구라고 부르기에는 조금 가까웠고,<br>좋아한다고 말하기에는 아직 용기가 없었다.</p><div class="title-menu"><button class="title-button primary" id="newGame">새로운 이야기</button><button class="title-button" id="continueGame">이어하기</button><button class="title-button" id="galleryBtn">기억의 조각</button><button class="title-button" id="titleSettings">설정</button></div><div class="caption">DEMO 0.23 · 모든 인물과 사건은 창작된 이야기입니다.</div></div></div>
     <div id="modal" class="overlay hidden"><section class="panel" id="panel" role="dialog" aria-modal="true"></section></div>
     <div class="toast hidden" id="toast"></div>
   </div>
   <script src="scene-art.js"></script>
   <script src="scene-art-extra.js"></script>
-  <script src="character-cg.js?v=0.20"></script>
+  <script src="character-cg.js?v=0.23"></script>
   <script src="story-data.js"></script>
   <script src="story-extra.js"></script>
   <script src="dialogue-rewrite.js"></script>
@@ -100,7 +99,6 @@
   <script src="hobby-rewrite.js?v=0.19"></script>
   <script src="story-followups.js?v=0.21"></script>
   <script src="choice-polish.js?v=0.22"></script>
-  <script src="rain-effect.js?v=0.22"></script>
   <script>
     (()=>{"use strict";
       const $=id=>document.getElementById(id), KEY="distance-v01", SKEY="distance-settings-v01", EKEY="distance-endings-v01";
@@ -152,7 +150,7 @@
       function updateContinue(){const saved=all().auto;$("continueGame").disabled=!saved;$("continueGame").textContent=saved?"이어하기 · "+normalizeName(saved.playerName??settings.player):"이어하기"}
       function clearTyping(){clearTimeout(typing);typing=null;fullyShown=true}
       function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");clearTimeout(autoTimer);autoTimer=setTimeout(()=>$("toast").classList.add("hidden"),1700)}
-      function setScene(theme,id="",node={theme,loc:"",day:1}){const scene=$("scene"),art=typeof window!=="undefined"&&window.SCENE_ART;const url=window.VN_CG&&art?window.VN_CG.sceneArt(id,node):art?art.get(theme):"";const key=theme+":"+url;if(activeTheme===key)return;activeTheme=key;scene.className="scene "+theme+(art?" has-art":"");scene.style.backgroundImage=url;$("cgAmbient").style.backgroundImage=url;window.VN_SET_RAIN?.(theme==="rain"&&!node.dm)}
+      function setScene(theme,id="",node={theme,loc:"",day:1}){const scene=$("scene"),art=typeof window!=="undefined"&&window.SCENE_ART;const url=window.VN_CG&&art?window.VN_CG.sceneArt(id,node):art?art.get(theme):"";const key=theme+":"+url;if(activeTheme===key)return;activeTheme=key;scene.className="scene "+theme+(art?" has-art":"");scene.style.backgroundImage=url;$("cgAmbient").style.backgroundImage=url}
       function baseNode(){return state.node==="raceB"&&state.concertTicket?.row?window.VN_CONCERT_PAIR_SCENE:story[state.node]}
       function currentNode(){const base=baseNode();return state.reply?{...base,lines:state.reply.lines,choices:null,next:state.reply.next,ending:false,reply:true}:base}
       function title(){isGame=false;clearTyping();clearPlay();clearCG();$("titleScreen").classList.remove("hidden");for(const i of ["topbar","stage","textbox","dmWindow"])$(i).classList.add("hidden");setScene("rooftop");closeModal();updateContinue()}

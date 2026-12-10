@@ -236,38 +236,34 @@ loadAt('nextday',[],1);
 assert.match(get('dialogue').textContent,/민재/);
 loadAt('nextday',[],2);
 assert.equal(get('speaker').textContent,'민재');
-const rain = get('rainEffect');
-let rainFrame = null;
-let strokes = 0;
-const motion = {matches:false, addEventListener(_, callback){this.change=callback}};
-const rainContext = {
-  clearRect(){}, beginPath(){}, moveTo(){}, lineTo(){}, setTransform(){},
-  stroke(){strokes++},
-};
-Object.assign(rain,{clientWidth:960,clientHeight:540,getContext:()=>rainContext});
-Object.assign(ctx.window,{matchMedia:()=>motion,addEventListener(){}});
-Object.assign(ctx,{
-  requestAnimationFrame:callback=>(callback.name==='tick'&&(rainFrame=callback),1),
-  cancelAnimationFrame:()=>{rainFrame=null},
-  performance:{now:()=>0},
-});
-vm.runInContext(readFileSync(new URL('rain-effect.js',import.meta.url),'utf8'),ctx,{filename:'rain-effect.js'});
+// These scenes use the supplied V11 artwork in gameplay.
+const v11BackgroundCases = [
+  ['quiet', 'station_platform-evening'],
+  ['lateWait', 'station_platform-evening'],
+  ['futurePaths', 'station_platform-day'],
+  ['festivalClean', 'school_auditorium-day'],
+  ['teacherThanks', 'school_auditorium-day'],
+  ['graduation', 'school_auditorium-day'],
+  ['bookstoreStop', 'bookstore-day'],
+  ['holidayDay', 'park_summer-day'],
+  ['clubMedia', 'school_clubroom-day'],
+  ['termClub', 'school_clubroom-day'],
+  ['careerFollow', 'school_counseling-day'],
+  ['counselorVisit', 'school_counseling-day'],
+  ['rain', 'residential_street-rain'],
+  ['rainB', 'residential_street-rain'],
+  ['rainFollow', 'home_living-evening'],
+];
+for (const [id, background] of v11BackgroundCases) {
+  loadAt(id);
+  const expected = `url("assets/layered/backgrounds/${background}.webp")`;
+  assert.equal(get('scene').style.backgroundImage, expected, id);
+  assert.equal(get('cgAmbient').style.backgroundImage, expected, id);
+  assert.equal(readFileSync(new URL(`assets/layered/backgrounds/${background}.webp`, import.meta.url)).toString('ascii', 8, 12), 'WEBP');
+}
 loadAt('rain',[],2);
 assert.ok(get('app').classList.contains('cg-full'));
-assert.match(get('scene').style.backgroundImage,/residential_street-day/);
-assert.ok(!get('app').classList.contains('cg-remote'));
-assert.ok(rainFrame && strokes>0 && !rain.classList.contains('hidden'));
-const beforeFrame=strokes;
-rainFrame(34);
-assert.ok(strokes>beforeFrame);
-motion.matches=true;
-motion.change();
-assert.equal(rainFrame,null,'reduced motion should keep the rain static');
-loadAt('rainB',[],1);
-assert.ok(!rain.classList.contains('hidden'),'the rain continues under the umbrella');
-loadAt('rainFollow',[],1);
-assert.ok(rain.classList.contains('hidden'),'the follow-up DM should be dry');
-assert.equal(rainFrame,null);
+assert.doesNotMatch(html, /<canvas\b|rain-effect\.js|VN_SET_RAIN/);
 loadAt('sportsDay',[],2);
 assert.equal(get('cgFrame').dataset.outfit,'SPORT_B');
 loadAt('dmNight',[],1);
